@@ -73,7 +73,7 @@ For a deeper dive into the engineering behind this project, please refer to:
    NEXT_PUBLIC_SUPABASE_URL=your_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key
    ```
-   Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_CLARITY_PROJECT_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (analytics and Search Console are off when unset).
+   Optional: `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_CLARITY_PROJECT_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`. GA and Clarity fall back to the production IDs if unset; Search Console meta is off when unset (the verification HTML file still works).
 
 4. **Initialize Database:**
    Run the SQL scripts in `database/schema.sql` within your Supabase SQL editor.

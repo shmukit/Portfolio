@@ -63,13 +63,17 @@ export function MicrosoftClarity({ projectId }: { projectId: string }) {
 }
 
 export function Analytics() {
-  const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+  // Fallbacks keep production tracking on if Vercel env vars are missing.
+  // Measurement IDs are public (they appear in page source anyway).
+  const googleAnalyticsId =
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-K2973HDR5S';
+  const clarityId =
+    process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'tvkllcaqtr';
 
   return (
     <>
-      {googleAnalyticsId ? <GoogleAnalytics measurementId={googleAnalyticsId} /> : null}
-      {clarityId ? <MicrosoftClarity projectId={clarityId} /> : null}
+      <GoogleAnalytics measurementId={googleAnalyticsId} />
+      <MicrosoftClarity projectId={clarityId} />
     </>
   );
 }
