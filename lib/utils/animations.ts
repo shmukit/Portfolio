@@ -147,16 +147,6 @@ export const closeButtonTap = {
   transition: { duration: 0.1 }
 };
 
-// Theme toggle micro-interactions
-export const themeToggleHover = {
-  scale: 1.1,
-  transition: {
-    type: "spring" as const,
-    stiffness: 300,
-    damping: 20
-  }
-};
-
 // Link hover effects
 export const linkHover = {
   scale: 1.05,

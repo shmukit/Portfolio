@@ -4,8 +4,6 @@ import { motion } from "framer-motion";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { iconHover, iconTap } from '../../lib/utils/animations';
-import ThemeToggle from './ThemeToggle';
-import { useTheme } from '../../lib/hooks/useTheme';
 
 // Removed unused AnimatedCTA import
 
@@ -18,7 +16,6 @@ interface MobileHeaderProps {
 }
 
 export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, onOpenInvitations, onOpenDeepDives }: MobileHeaderProps) {
-  const { toggleTheme } = useTheme();
   const [showEmailTooltip, setShowEmailTooltip] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const emailTooltipRef = useRef<HTMLDivElement>(null);
@@ -97,10 +94,6 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
 
   return (
     <div className={`lg:hidden bg-transparent p-6 relative z-10 ${!showPortfolio ? 'min-h-screen flex items-center justify-center' : ''}`}>
-      {/* Pin toggle to header's top-right, not viewport */}
-      <div className="absolute top-4 right-4 z-40">
-        <ThemeToggle theme={theme} onToggle={toggleTheme} />
-      </div>
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -594,7 +587,6 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
             <div className={`text-[11px] flex items-center gap-2 ${
               theme === 'dark' ? 'text-gray-400' : 'text-gray-700'
             }`}>
-              <span>Vibed while making this site</span>
               <span className="text-base">☕</span>
               <span className={`text-base ${theme === 'dark' ? '' : 'text-gray-700'}`}>🎧</span>
             </div>

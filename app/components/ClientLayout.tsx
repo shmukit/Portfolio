@@ -3,7 +3,6 @@
 import { Suspense, useCallback, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useTheme } from '../../lib/hooks/useTheme';
-import ThemeToggle from './ThemeToggle';
 import { usePortfolio } from '../../lib/hooks/usePortfolio';
 import { useFailuresToggle } from '../../lib/hooks/useFailuresToggle';
 import MobileHeader from './MobileHeader';
@@ -23,7 +22,7 @@ interface ClientLayoutProps {
 }
 
 export default function ClientLayout({ projects }: ClientLayoutProps) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { showPortfolio, openPortfolio, closePortfolio } = usePortfolio();
   const { toggleFailures } = useFailuresToggle();
   const [activeCollection, setActiveCollection] = useState<'projects' | 'invitations' | 'deepDives'>('projects');
@@ -89,10 +88,6 @@ export default function ClientLayout({ projects }: ClientLayoutProps) {
       />
 
       <div className="hidden lg:block relative z-10">
-        {/* Desktop-only theme toggle fixed to viewport */}
-        <div className="fixed top-6 right-6 z-40">
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
-        </div>
         <div className="flex">
           <PortfolioClient 
             key={activeCollection}
@@ -182,7 +177,6 @@ export default function ClientLayout({ projects }: ClientLayoutProps) {
                       <div className={`text-sm flex items-center gap-2 ${
                     theme === 'dark' ? 'text-gray-400' : 'text-gray-700'
                   }`}>
-                        <span>Vibed while making this site</span>
                         <span className="text-lg">☕</span>
                         <span className={`text-lg ${theme === 'dark' ? '' : 'text-gray-700'}`}>🎧</span>
                   </div>
