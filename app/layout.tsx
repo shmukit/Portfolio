@@ -52,7 +52,10 @@ export const metadata: Metadata = {
     'Data Analytics',
     'AI Automation',
     'Product Strategy',
-    'Full Stack Development'
+    'Full Stack Development',
+    'Emerging Markets',
+    'Value Chains',
+    'Human-in-the-loop'
   ],
   authors: [{ name: 'Shazzad Hossain Mukit', url: siteUrl }],
   creator: 'Mukit',

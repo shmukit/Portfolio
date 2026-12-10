@@ -35,7 +35,10 @@ export default function StructuredData() {
       'Data Analytics',
       'Machine Learning',
       'Full Stack Development',
-      'Rapid Prototyping'
+      'Rapid Prototyping',
+      'Emerging Markets',
+      'Value Chains',
+      'Human-in-the-loop'
     ],
     knowsLanguage: [
       {

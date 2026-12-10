@@ -15,6 +15,7 @@ import ProjectPill from './portfolio/ProjectPill';
 import ProjectMetaBadges from './portfolio/ProjectMetaBadges';
 import ProjectMedia from './portfolio/ProjectMedia';
 import MobileProjectModalBody from './portfolio/MobileProjectModalBody';
+import WorkTypeFilter, { type WorkFilter } from './portfolio/WorkTypeFilter';
 
 interface PortfolioClientProps {
   projects: Project[];
@@ -28,7 +29,18 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   const [glowColors, setGlowColors] = useState<Record<string, string>>({});
   const [slideDirection, setSlideDirection] = useState<'left' | 'right' | 'none'>('none');
+  const [workFilter, setWorkFilter] = useState<WorkFilter>('All');
   const shouldReduceMotion = useReducedMotion();
+
+  const hasWorkTags = useMemo(
+    () => projects.some((project) => (project.workTags?.length ?? 0) > 0),
+    [projects]
+  );
+
+  const filteredProjects = useMemo(() => {
+    if (workFilter === 'All') return projects;
+    return projects.filter((project) => (project.workTags ?? []).includes(workFilter));
+  }, [projects, workFilter]);
 
   const mobileModalVariants: Variants = {
     enter: (direction: 'left' | 'right' | 'none') => {
@@ -118,7 +130,7 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
     setSlideDirection('none');
     setHoveredProject(project);
     setIsPinned(true);
-    const index = projects.findIndex(p => p.id === project.id);
+    const index = filteredProjects.findIndex(p => p.id === project.id);
     setCurrentProjectIndex(index);
     if (!glowColors[project.id]) {
       setGlowColors(prev => ({
@@ -126,7 +138,7 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
         [project.id]: getRandomGradient()
       }));
     }
-  }, [projects, glowColors, getRandomGradient]);
+  }, [filteredProjects, glowColors, getRandomGradient]);
 
   const handleProjectClose = useCallback(() => {
     setHoveredProject(null);
@@ -134,10 +146,21 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
     setSlideDirection('none');
   }, []);
 
+  useEffect(() => {
+    if (!hoveredProject) return;
+    const stillVisible = filteredProjects.some((project) => project.id === hoveredProject.id);
+    if (!stillVisible) {
+      setHoveredProject(null);
+      setIsPinned(false);
+      setSlideDirection('none');
+      setCurrentProjectIndex(0);
+    }
+  }, [filteredProjects, hoveredProject]);
+
   const handleModalSwipeLeft = useCallback(() => {
-    if (currentProjectIndex < projects.length - 1) {
+    if (currentProjectIndex < filteredProjects.length - 1) {
       setSlideDirection('left');
-      const nextProject = projects[currentProjectIndex + 1];
+      const nextProject = filteredProjects[currentProjectIndex + 1];
       setCurrentProjectIndex(currentProjectIndex + 1);
       setHoveredProject(nextProject);
       if (!glowColors[nextProject.id]) {
@@ -147,12 +170,12 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
         }));
       }
     }
-  }, [currentProjectIndex, projects, glowColors, getRandomGradient]);
+  }, [currentProjectIndex, filteredProjects, glowColors, getRandomGradient]);
 
   const handleModalSwipeRight = useCallback(() => {
     if (currentProjectIndex > 0) {
       setSlideDirection('right');
-      const prevProject = projects[currentProjectIndex - 1];
+      const prevProject = filteredProjects[currentProjectIndex - 1];
       setCurrentProjectIndex(currentProjectIndex - 1);
       setHoveredProject(prevProject);
       if (!glowColors[prevProject.id]) {
@@ -162,7 +185,7 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
         }));
       }
     }
-  }, [currentProjectIndex, projects, glowColors, getRandomGradient]);
+  }, [currentProjectIndex, filteredProjects, glowColors, getRandomGradient]);
 
   const minSwipeDistance = 60;
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -224,21 +247,35 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
       {showPortfolio && (
         <div className="hidden lg:block w-80 z-30">
           <div className="pl-24 pr-4 py-8">
+            {hasWorkTags && (
+              <WorkTypeFilter
+                theme={theme}
+                value={workFilter}
+                onChange={setWorkFilter}
+                compact
+              />
+            )}
             <div className="space-y-3">
-              {projects.map((project) => (
-                <ProjectPill
-                  key={project.id}
-                  project={project}
-                  theme={theme}
-                  isActive={hoveredProject?.id === project.id}
-                  glowColor={glowColors[project.id]}
-                  isMobile={false}
-                  shouldReduceMotion={!!shouldReduceMotion}
-                  onClick={() => handleProjectSelect(project)}
-                  onHoverStart={() => handleProjectHover(project)}
-                  onHoverEnd={() => handleProjectHover(null)}
-                />
-              ))}
+              {filteredProjects.length === 0 ? (
+                <p className={`text-sm px-4 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                  No projects in this type
+                </p>
+              ) : (
+                filteredProjects.map((project) => (
+                  <ProjectPill
+                    key={project.id}
+                    project={project}
+                    theme={theme}
+                    isActive={hoveredProject?.id === project.id}
+                    glowColor={glowColors[project.id]}
+                    isMobile={false}
+                    shouldReduceMotion={!!shouldReduceMotion}
+                    onClick={() => handleProjectSelect(project)}
+                    onHoverStart={() => handleProjectHover(project)}
+                    onHoverEnd={() => handleProjectHover(null)}
+                  />
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -306,18 +343,32 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
       <div className="lg:hidden py-8 px-4 relative z-10">
         {showPortfolio && (
           <div className="space-y-2 max-w-md mx-auto">
-            {projects.map((project) => (
-              <div key={project.id} className="relative">
-                <ProjectPill
-                  project={project}
-                  theme={theme}
-                  isActive={hoveredProject?.id === project.id}
-                  glowColor={glowColors[project.id]}
-                  isMobile={true}
-                  onClick={() => handleProjectSelect(project)}
-                />
-              </div>
-            ))}
+            {hasWorkTags && (
+              <WorkTypeFilter
+                theme={theme}
+                value={workFilter}
+                onChange={setWorkFilter}
+                compact
+              />
+            )}
+            {filteredProjects.length === 0 ? (
+              <p className={`text-sm px-4 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                No projects in this type
+              </p>
+            ) : (
+              filteredProjects.map((project) => (
+                <div key={project.id} className="relative">
+                  <ProjectPill
+                    project={project}
+                    theme={theme}
+                    isActive={hoveredProject?.id === project.id}
+                    glowColor={glowColors[project.id]}
+                    isMobile={true}
+                    onClick={() => handleProjectSelect(project)}
+                  />
+                </div>
+              ))
+            )}
           </div>
         )}
       </div>

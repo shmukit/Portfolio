@@ -25,6 +25,7 @@ export interface Project {
   contributions?: Contribution[];
   keyResults?: KeyResult[];
   tags?: string[]; // Technology tags, skills used
+  workTags?: Array<'Product' | 'Research' | 'Analysis' | 'AI'>;
   metrics?: Record<string, any>; // Additional structured data
   
   // URL fields for external links

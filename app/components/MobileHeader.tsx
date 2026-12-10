@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { iconHover, iconTap } from '../../lib/utils/animations';
+import HeroCards from './HeroCards';
 
 // Removed unused AnimatedCTA import
 
@@ -137,29 +138,7 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
           </p>
         </div>
 
-        {/* Enhanced product ethos with better visual treatment - Mobile optimized */}
-        <div className={`mb-3 p-2 rounded-lg border backdrop-blur-sm ${
-            theme === 'dark' 
-              ? 'bg-gray-800/50 border-gray-700/50' 
-              : 'bg-white/50 border-gray-200/50'
-          }`}>
-          <h3 className={`text-xs font-semibold mb-1 uppercase tracking-wider ${
-            theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
-          }`}>
-            Product Ethos
-          </h3>
-          <p className={`text-xs leading-tight whitespace-nowrap ${
-            theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
-          }`}>
-            <span className={`font-bold bg-gradient-to-r ${
-              theme === 'dark' ? 'from-blue-400 to-purple-400' : 'from-blue-600 to-purple-600'
-            } bg-clip-text text-transparent`}>Data</span> (analysis) • <span className={`font-bold bg-gradient-to-r ${
-              theme === 'dark' ? 'from-purple-400 to-pink-400' : 'from-purple-600 to-pink-600'
-            } bg-clip-text text-transparent`}>Decision</span> (strategy) • <span className={`font-bold bg-gradient-to-r ${
-              theme === 'dark' ? 'from-pink-400 to-cyan-400' : 'from-pink-600 to-cyan-600'
-            } bg-clip-text text-transparent`}>Design</span> (service)
-          </p>
-        </div>
+        <HeroCards theme={theme} compact />
         
         {/* Mobile CTA Buttons - Icons Only */}
         <div className="flex items-end justify-start gap-4 pt-2 flex-wrap">
@@ -581,7 +560,7 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
             <div className={`text-[11px] ${
               theme === 'dark' ? 'text-gray-400' : 'text-gray-700'
             }`}>
-              Last Updated: <span className="font-medium">March, 2026</span>
+              Last Updated: <span className="font-medium">December, 2026</span>
             </div>
             
             <div className={`text-[11px] flex items-center gap-2 ${

@@ -2,11 +2,10 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getProjects } from '../../../lib/getProjects';
+import { generateSlug } from '../../../lib/projectSlug';
 import ProjectContent from '../../components/ProjectContent';
 import { deepDiveProjects, invitationProjects } from '../../data/resources';
 import { Project } from '../../../types/project';
-
-const generateSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 // Generate static params for all projects at build time
 export async function generateStaticParams() {

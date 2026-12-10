@@ -124,7 +124,7 @@
     "description": "An automated clinical insight generation system powered by an Orchestrator-led agentic workflow (5 specialized agents), delivering Bangla responses from complex health datasets with end-to-end tracing.",
     "lessons": null,
     "image_url": null,
-    "order_index": 16,
+    "order_index": 4,
     "category": "AI & Data Automation",
     "is_unlocked": true,
     "published": true,
@@ -215,7 +215,7 @@
     "video_poster": null,
     "video_fallback": null,
     "imageUrl": null,
-    "orderIndex": 16,
+    "orderIndex": 4,
     "isUnlocked": true,
     "createdAt": "2026-03-23T07:56:14.910531+00:00",
     "updatedAt": "2026-03-23T08:32:42.789398+00:00",
@@ -283,7 +283,7 @@
     "description": "Designed \"The Curator's OS,\" a multi-player curation system enabling external analysts to verify, refine, and scale the Moncho database through a secure sandboxed environment.",
     "lessons": null,
     "image_url": null,
-    "order_index": 26,
+    "order_index": 2,
     "category": "Platform Engineering",
     "is_unlocked": true,
     "published": true,
@@ -344,7 +344,7 @@
     "video_poster": null,
     "video_fallback": null,
     "imageUrl": null,
-    "orderIndex": 26,
+    "orderIndex": 2,
     "isUnlocked": true,
     "createdAt": "2026-03-23T12:21:07.385552+00:00",
     "updatedAt": "2026-06-06T11:41:58.672462+00:00",
@@ -388,7 +388,7 @@
     "description": "Engineered high-throughput \"Agentic RAG\" workflows using Mastra to automate sector mapping, price discovery, and organizational data enrichment without relying on static vector databases.",
     "lessons": null,
     "image_url": null,
-    "order_index": 27,
+    "order_index": 1,
     "category": "Automation & AI",
     "is_unlocked": true,
     "published": true,
@@ -450,7 +450,7 @@
     "video_poster": null,
     "video_fallback": null,
     "imageUrl": null,
-    "orderIndex": 27,
+    "orderIndex": 1,
     "isUnlocked": true,
     "createdAt": "2026-03-23T12:21:07.385552+00:00",
     "updatedAt": "2026-06-06T11:32:20.909247+00:00",
@@ -778,53 +778,65 @@
     "title": "IDRC: EdTech Policy Platform for SEA",
     "year": 2025,
     "company": "mPower x IDRC",
-    "role": "Consultant X Co-PI",
-    "description": "Multi-country research to strengthen policymakers capacities for appropriate EdTech integration.",
+    "role": "Consultant & Co-PI",
+    "description": "IDRC-funded Co-PI research on what drives secondary STM teachers to adopt digital tools and AI in Bangladesh and South/Southeast Asia, with TPD-centered frameworks and a platform for assessing teacher-facing EdTech.",
     "lessons": "Policy research requires understanding both technical feasibility and political implementation challenges.",
     "image_url": null,
     "order_index": 16,
-    "category": "Research, Policy & Tech",
+    "category": "TPD & Teacher AI Adoption",
     "is_unlocked": true,
     "published": true,
     "created_at": "2025-10-17T09:56:44.34014+00:00",
     "updated_at": "2025-12-29T13:15:54.343012+00:00",
     "phase": "Research",
-    "project_type": "Tech Policy & Platform",
-    "situation": "In SEA, due to policymakers lacked contextual frameworks & platform for assessing EdTech tools and making evidence-based integration decisions.",
-    "task": "Designed frameworks for EdTech usage assessment, decision-making capability evaluation, and tech platform to find contextualized Edtech solutions for policymakers.",
-    "result": "Research and Tech platform development ongoing.",
+    "project_type": "TPD Research",
+    "situation": "Teacher-training systems and ministries in South and Southeast Asia lacked evidence on internal and external factors shaping secondary science, technology, and mathematics (STM) teachers\u2019 use of digital tools and AI, and had no shared way to assess TPD-oriented EdTech.",
+    "task": "- Led Bangladesh research on teacher professional development (TPD) and AI adoption among secondary STM teachers.\n- Designed assessment frameworks with teachers as a primary stakeholder group, including continuous professional development and classroom-preparation tools.\n- Prototyped a platform for teachers, policymakers, and vendors to evaluate teacher-facing EdTech against those frameworks.",
+    "result": "TPD and teacher-AI-adoption research ongoing across the EmpowerED cohort; assessment platform prototyped for evaluating teacher-facing EdTech.",
     "contributions": [
       {
         "type": "Research",
-        "contribution": "Designing EdTech tools assessment frameworks",
+        "contribution": "Studying internal and external factors that shape secondary STM teachers\u2019 digital-tool and AI adoption in Bangladesh.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "TPD Frameworks",
+        "contribution": "Designed teacher-professional-development assessment criteria for CPD, classroom preparation, and related teacher-facing EdTech.",
         "value_chain_position": "upstream"
       },
       {
         "type": "Tech Platform",
-        "contribution": "Developing tech platform for policymakers to pick Edtech tools.",
+        "contribution": "Prototyped a multi-stakeholder platform so teachers, policymakers, and vendors can evaluate TPD-oriented EdTech.",
         "value_chain_position": "downstream"
       }
     ],
     "key_results": [
       {
-        "label": "Research Scope",
-        "value": "South-East Asia",
-        "category": "Scale",
-        "description": "Bangladesh, Sri-Lanka, Vietnam, Cambodia, Phillipines, etc."
+        "label": "Research focus",
+        "value": "Secondary STM teachers",
+        "category": "TPD",
+        "description": "Internal and external factors influencing digital tools and AI adoption in Bangladesh, within the SA/SEA EmpowerED cohort."
       },
       {
-        "label": "Current Status",
-        "value": "Research Phase",
+        "label": "Geography",
+        "value": "SA / SEA",
+        "category": "Scale",
+        "description": "Bangladesh lead; cohort also includes Sri Lanka, Vietnam, Cambodia, and the Philippines."
+      },
+      {
+        "label": "Current status",
+        "value": "Research ongoing",
         "category": "Development",
-        "description": "Cross-country analysis ongoing"
+        "description": "Field evidence and TPD/AI-adoption analysis still in progress."
       }
     ],
     "tags": [
-      "research",
-      "policy",
-      "edtech",
-      "policy frameworks",
-      "Tech4Dev"
+      "TPD",
+      "teacher professional development",
+      "AI adoption",
+      "STM teachers",
+      "EdTech",
+      "IDRC"
     ],
     "metrics": [],
     "company_url": null,
@@ -852,7 +864,7 @@
     "isUnlocked": true,
     "createdAt": "2025-10-17T09:56:44.34014+00:00",
     "updatedAt": "2025-12-29T13:15:54.343012+00:00",
-    "projectType": "Tech Policy & Platform",
+    "projectType": "TPD Research",
     "companyUrl": null,
     "projectUrl": null,
     "reportUrl": null,
@@ -873,16 +885,22 @@
     "demoUrls": [],
     "keyResults": [
       {
-        "label": "Research Scope",
-        "value": "South-East Asia",
-        "category": "Scale",
-        "description": "Bangladesh, Sri-Lanka, Vietnam, Cambodia, Phillipines, etc."
+        "label": "Research focus",
+        "value": "Secondary STM teachers",
+        "category": "TPD",
+        "description": "Internal and external factors influencing digital tools and AI adoption in Bangladesh, within the SA/SEA EmpowerED cohort."
       },
       {
-        "label": "Current Status",
-        "value": "Research Phase",
+        "label": "Geography",
+        "value": "SA / SEA",
+        "category": "Scale",
+        "description": "Bangladesh lead; cohort also includes Sri Lanka, Vietnam, Cambodia, and the Philippines."
+      },
+      {
+        "label": "Current status",
+        "value": "Research ongoing",
         "category": "Development",
-        "description": "Cross-country analysis ongoing"
+        "description": "Field evidence and TPD/AI-adoption analysis still in progress."
       }
     ],
     "videoPoster": null,
@@ -1070,7 +1088,7 @@
     "title": "In Stealth Edtech Platform (A/O Levels - B2C)",
     "year": 2025,
     "company": "mPower",
-    "role": "Consulant",
+    "role": "Consultant",
     "description": "Personalized exam prep and progress tracking for A/O level students with integrated assessment analytics. Developed digital distribution channels and growth strategies for scalable user acquisition.",
     "lessons": "Student-focused design requires balancing personalization with simplicity. Digital distribution channels must align with student behavior and parent decision-making patterns.",
     "image_url": null,
@@ -1208,7 +1226,7 @@
     "description": "Architected the central platform for Moncho.ai, bridging a high-performance public frontend for market exploration with a secure, real-time CMS for internal data governance.",
     "lessons": null,
     "image_url": null,
-    "order_index": 25,
+    "order_index": 3,
     "category": "Platform Engineering",
     "is_unlocked": true,
     "published": true,
@@ -1270,7 +1288,7 @@
     "video_poster": null,
     "video_fallback": null,
     "imageUrl": null,
-    "orderIndex": 25,
+    "orderIndex": 3,
     "isUnlocked": true,
     "createdAt": "2026-03-23T12:21:07.385552+00:00",
     "updatedAt": "2026-06-06T11:29:46.145719+00:00",

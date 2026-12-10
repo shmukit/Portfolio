@@ -4,6 +4,22 @@ import { motion } from 'framer-motion';
 import { Project } from '../../../types/project';
 import { buttonHover, buttonTap, pillBreathe } from '../../../lib/utils/animations';
 
+const workTagClass = (tag: string, theme: string) => {
+  if (tag === 'Product') {
+    return theme === 'dark' ? 'bg-blue-900/40 text-blue-300' : 'bg-blue-50 text-blue-700';
+  }
+  if (tag === 'Research') {
+    return theme === 'dark' ? 'bg-purple-900/40 text-purple-300' : 'bg-purple-50 text-purple-700';
+  }
+  if (tag === 'Analysis') {
+    return theme === 'dark' ? 'bg-cyan-900/40 text-cyan-300' : 'bg-cyan-50 text-cyan-700';
+  }
+  if (tag === 'AI') {
+    return theme === 'dark' ? 'bg-amber-900/40 text-amber-300' : 'bg-amber-50 text-amber-800';
+  }
+  return theme === 'dark' ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-700';
+};
+
 const getPillStyle = (
   isActive: boolean,
   theme: string,
@@ -68,6 +84,18 @@ export default function ProjectPill({
       }`}>
         {project.title}
       </span>
+      {(project.workTags ?? []).length > 0 && (
+        <span className="relative z-10 flex flex-wrap gap-1 mt-1.5">
+          {project.workTags?.map((tag) => (
+            <span
+              key={tag}
+              className={`${isMobile ? 'text-[8px] px-1.5 py-0.5' : 'text-[10px] px-1.5 py-0.5'} rounded-full font-medium ${workTagClass(tag, theme)}`}
+            >
+              {tag}
+            </span>
+          ))}
+        </span>
+      )}
     </motion.button>
   );
 }

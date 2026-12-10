@@ -7,6 +7,7 @@ import { usePortfolio } from '../../lib/hooks/usePortfolio';
 import { useFailuresToggle } from '../../lib/hooks/useFailuresToggle';
 import MobileHeader from './MobileHeader';
 import CTASection from './CTASection';
+import HeroCards from './HeroCards';
 import PortfolioClient from './PortfolioClient';
 import FailuresClient from './FailuresClient';
 import { Project } from '../../types/project';
@@ -136,22 +137,7 @@ export default function ClientLayout({ projects }: ClientLayoutProps) {
                         </p>
                       </div>
 
-                      <div className={`mt-8 p-6 rounded-2xl border backdrop-blur-sm ${
-                          theme === 'dark' 
-                            ? 'bg-gray-800/50 border-gray-700/50' 
-                            : 'bg-white/50 border-gray-200/50'
-                        }`}>
-                        <h3 className={`text-sm font-semibold mb-3 uppercase tracking-wider ${
-                          theme === 'dark' ? 'text-gray-400' : 'text-gray-700'
-                        }`}>
-                          Product Ethos
-                        </h3>
-                        <p className={`text-lg leading-relaxed ${
-                          theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
-                        }`}>
-                          <span className={`font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent`}>Data</span> (analysis) • <span className={`font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent`}>Decision</span> (strategy) • <span className={`font-bold bg-gradient-to-r from-pink-600 to-cyan-600 bg-clip-text text-transparent`}>Design</span> (service)
-                        </p>
-                      </div>
+                      <HeroCards theme={theme} />
                     </div>
                   </div>
 
@@ -171,7 +157,7 @@ export default function ClientLayout({ projects }: ClientLayoutProps) {
                       <div className={`text-sm ${
                     theme === 'dark' ? 'text-gray-400' : 'text-gray-700'
                   }`}>
-                        Last Updated: <span className="font-medium">March, 2026</span>
+                        Last Updated: <span className="font-medium">December, 2026</span>
                       </div>
 
                       <div className={`text-sm flex items-center gap-2 ${

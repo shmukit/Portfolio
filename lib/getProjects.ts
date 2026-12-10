@@ -1,6 +1,7 @@
 import { supabase } from './supabase';
 import { Project, Collaborator } from '../types/project';
 import { groupCollaboratorsByProjectId, type CollaboratorRow } from './collaboratorsGrouping';
+import { decorateProjects } from './displayProjects';
 import fs from 'fs';
 import path from 'path';
 
@@ -67,8 +68,8 @@ function loadStaticProjects(): Project[] {
   try {
     const filePath = path.join(process.cwd(), 'data', 'projects.json');
     const fileContents = fs.readFileSync(filePath, 'utf8');
-    const projects = JSON.parse(fileContents);
-    return projects;
+    const projects = JSON.parse(fileContents) as Project[];
+    return decorateProjects(projects);
   } catch (error) {
     console.error('Failed to load static projects:', error);
     return [];
@@ -133,7 +134,9 @@ export async function getProjects(): Promise<Project[]> {
         const ids = projectRows.map((p) => p.id);
         const collaboratorsByProject = await fetchCollaboratorsByProjectIds(ids);
 
-        return projectRows.map((project) => mapProjectRow(project, collaboratorsByProject));
+        return decorateProjects(
+          projectRows.map((project) => mapProjectRow(project, collaboratorsByProject))
+        );
       } catch (supabaseError) {
         console.error('Supabase connection failed:', supabaseError);
         return loadStaticProjects();

@@ -5,15 +5,13 @@
  */
 
 import { Project } from '../../types/project';
+import { generateSlug } from '../../lib/projectSlug';
 
 interface ProjectStructuredDataProps {
   projects: Project[];
 }
 
 export default function ProjectStructuredData({ projects }: ProjectStructuredDataProps) {
-  // Helper to generate consistent slugs
-  const generateSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-
   // Generate CreativeWork schemas for each project
   const projectSchemas = projects.map((project) => ({
     '@context': 'https://schema.org',
