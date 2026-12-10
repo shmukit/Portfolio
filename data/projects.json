@@ -276,67 +276,84 @@
   },
   {
     "id": "01e24e49-8441-433d-8acd-f66bae37f315",
-    "title": "Analyst Dashboard & Data Terminal",
+    "title": "Value chain analysis",
     "year": 2026,
     "company": "Moncho",
-    "role": "Full Stack Engineer",
-    "description": "Designed \"The Curator's OS,\" a multi-player curation system enabling external analysts to verify, refine, and scale the Moncho database through a secure sandboxed environment.",
+    "role": "Founder",
+    "description": "Value chain maps broken into economic activity nodes. Each node holds input and output products, skills, firms, and the size captured at that step. Product codes can be HS, GPC/GS1, or another classification.",
     "lessons": null,
     "image_url": null,
     "order_index": 2,
-    "category": "Platform Engineering",
+    "category": "Market Intelligence",
     "is_unlocked": true,
     "published": true,
     "created_at": "2026-03-23T12:21:07.385552+00:00",
-    "updated_at": "2026-06-06T11:41:58.672462+00:00",
+    "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
-    "project_type": "System Architecture",
-    "situation": "Transitioning from an internal-only data model to a scalable crowdsourced expert network required a robust \"Human-in-the-Loop\" validation system to maintain data integrity.",
-    "task": "- Designed a Change Request and Audit Log architecture that sandboxes AI-generated and user-submitted market data.\n- Built a dedicated Analyst API workflow enabling researchers to safely push validated JSON data to a staging queue for admin review.",
-    "result": "- Shifted market intelligence collection from single-player manual entry to a scalable, multi-player expert network.\n- Established an immutable, transparent record of truth for emerging market data with exact contributor attribution.",
+    "project_type": "Value Chain Analysis",
+    "situation": "A pile of company names is a logo wall. Growers, processors, and retailers do different jobs. A chain has to say what happens at each step, not only who has a logo.",
+    "task": "- Break the chain into economic activity nodes, by transformation.\n- On each node: input products, output products, skills and capabilities, organizations, and the size or value captured there.\n- Product classifications are pluggable: HS, GPC/GS1, and others. Bangladesh: 5,800+ exporters with HS product codes.\n- Leave gaps visible. Do not fill a hole with a weak entry.",
+    "result": "- 204+ value chains, walked node by node.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry HS, GPC/GS1, or another code.",
     "contributions": [
       {
-        "type": "System Design",
-        "contribution": "Architected the Change Request and Audit Log system for strict data governance.",
+        "type": "Method",
+        "contribution": "Break the chain into economic activity nodes, not a logo wall.",
         "value_chain_position": "upstream"
       },
       {
-        "type": "API Design",
-        "contribution": "Developed secure ingestion APIs for local analyst scripts to sync with the central database.",
+        "type": "Node contents",
+        "contribution": "On each node: input products, output products, skills and capabilities, organizations, and the size captured there.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "Classifications",
+        "contribution": "Not HS-only. HS, GPC/GS1, and other product classifications can sit on the same product.",
         "value_chain_position": "downstream"
       }
     ],
     "key_results": [
       {
-        "label": "Data Integrity",
-        "value": "100% Verified",
-        "category": "Security",
-        "description": "Ensured production data is protected via sandboxed staging and mandatory admin review loops."
+        "label": "Value chains",
+        "value": "204+",
+        "category": "Coverage",
+        "description": "Published chain maps on moncho.ai, December 2026."
       },
       {
-        "label": "Scalability",
-        "value": "Multi-player",
-        "category": "Growth",
-        "description": "Decoupled data collection from internal bottlenecks securely."
+        "label": "Organizations",
+        "value": "9k+",
+        "category": "Coverage",
+        "description": "On the public graph, December 2026."
+      },
+      {
+        "label": "BD exporters with HS",
+        "value": "5,800+",
+        "category": "Bangladesh",
+        "description": "Bangladesh exporters with HS product codes (May 2026)."
+      },
+      {
+        "label": "Listed product prices",
+        "value": "8k+",
+        "category": "Coverage",
+        "description": "Listed fees from operator pages. Empty stays empty."
       }
     ],
     "tags": [
-      "system architecture",
-      "api development",
-      "human-in-the-loop",
-      "postgresql",
-      "typescript",
-      "data governance"
+      "value chain",
+      "economic activities",
+      "capabilities",
+      "HS",
+      "GPC/GS1",
+      "human-in-the-loop"
     ],
     "metrics": [],
     "company_url": "https://www.moncho.ai",
-    "project_url": "https://github.com/shmukit/Moncho-Analysts",
-    "report_url": null,
-    "demo_url": null,
+    "project_url": "https://www.moncho.ai/sectors",
+    "report_url": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-1",
+    "demo_url": "https://www.moncho.ai",
     "company_label": "Moncho.ai",
-    "project_label": "Moncho Analysts GitHub",
-    "report_label": null,
-    "demo_label": null,
+    "project_label": "Sector library",
+    "report_label": "Organization mapping blog",
+    "demo_label": "Moncho.ai",
     "company_urls": [],
     "project_urls": [],
     "report_urls": [],
@@ -347,32 +364,44 @@
     "orderIndex": 2,
     "isUnlocked": true,
     "createdAt": "2026-03-23T12:21:07.385552+00:00",
-    "updatedAt": "2026-06-06T11:41:58.672462+00:00",
-    "projectType": "System Architecture",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "projectType": "Value Chain Analysis",
     "companyUrl": "https://www.moncho.ai",
-    "projectUrl": "https://github.com/shmukit/Moncho-Analysts",
-    "reportUrl": null,
-    "demoUrl": null,
+    "projectUrl": "https://www.moncho.ai/sectors",
+    "reportUrl": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-1",
+    "demoUrl": "https://www.moncho.ai",
     "companyLabel": "Moncho.ai",
-    "projectLabel": "Moncho Analysts GitHub",
-    "reportLabel": null,
-    "demoLabel": null,
+    "projectLabel": "Sector library",
+    "reportLabel": "Organization mapping blog",
+    "demoLabel": "Moncho.ai",
     "companyUrls": [],
     "projectUrls": [],
     "reportUrls": [],
     "demoUrls": [],
     "keyResults": [
       {
-        "label": "Data Integrity",
-        "value": "100% Verified",
-        "category": "Security",
-        "description": "Ensured production data is protected via sandboxed staging and mandatory admin review loops."
+        "label": "Value chains",
+        "value": "204+",
+        "category": "Coverage",
+        "description": "Published chain maps on moncho.ai, December 2026."
       },
       {
-        "label": "Scalability",
-        "value": "Multi-player",
-        "category": "Growth",
-        "description": "Decoupled data collection from internal bottlenecks securely."
+        "label": "Organizations",
+        "value": "9k+",
+        "category": "Coverage",
+        "description": "On the public graph, December 2026."
+      },
+      {
+        "label": "BD exporters with HS",
+        "value": "5,800+",
+        "category": "Bangladesh",
+        "description": "Bangladesh exporters with HS product codes (May 2026)."
+      },
+      {
+        "label": "Listed product prices",
+        "value": "8k+",
+        "category": "Coverage",
+        "description": "Listed fees from operator pages. Empty stays empty."
       }
     ],
     "videoPoster": null,
@@ -381,68 +410,84 @@
   },
   {
     "id": "e40c2d0c-5918-4f01-8c25-54457d1c3d35",
-    "title": "Agentic Search, Data Automation & HITL Pipelines",
+    "title": "Market sizing with data provenance",
     "year": 2026,
     "company": "Moncho",
-    "role": "AI/Backend Engineer",
-    "description": "Engineered high-throughput \"Agentic RAG\" workflows using Mastra to automate sector mapping, price discovery, and organizational data enrichment without relying on static vector databases.",
+    "role": "Founder",
+    "description": "Market sizing with data provenance. Farm sales are not household spend. The method follows the evidence: reported sales, volume times a sourced price, value added, spend, or import value. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.",
     "lessons": null,
     "image_url": null,
     "order_index": 1,
-    "category": "Automation & AI",
+    "category": "Market Intelligence",
     "is_unlocked": true,
     "published": true,
     "created_at": "2026-03-23T12:21:07.385552+00:00",
-    "updated_at": "2026-06-06T11:32:20.909247+00:00",
+    "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
-    "project_type": "AI Engineering",
-    "situation": "Manual market research across international regions, pricing synthesis, and top-down market sizing calculations was too slow to map 50+ emerging market sectors.",
-    "task": "- Replaced static vector RAG with a dynamic \"Agentic RAG\" pipeline, using Tavily and Exa APIs to retrieve real-time, primary-source market data while actively filtering out aggregator domains.\n- Integrated the Vercel AI SDK to feed search context into LLMs, enforcing strict Zod schemas to guarantee structured JSON outputs for market sizes and currency-adjusted prices.\n- Created a HITL process in CMS before final data ingestion.",
-    "result": "- Fully automated complex sector calculations and competitive price gathering, reducing strategic research time from hours to under 60 seconds.\n- Successfully mapped 50+ sectors autonomously, establishing a near-instant digital ingestion pipeline with high-confidence source citations.",
+    "project_type": "Market Sizing",
+    "situation": "\u201cHow big is the market?\u201d is not one number. Potato in Bangladesh can mean the farm, the factory, the shop, or the border. Mixing those, or mixing methods, is how a size becomes unusable.",
+    "task": "- Name what is being counted before any math.\n- Pick the method the evidence can support. We consolidated the usual menu: reported sales, volume times a sourced price, value added, household spend, import value, capacity, and a few others. Do not mix them into one headline.\n- If a sourced price is missing, there is no size yet. An analyst publishes.",
+    "result": "- 7 beta countries: Bangladesh, Australia, Malaysia, Singapore, UAE, Qatar, Saudi Arabia.\n- 98+ sectors and 18k+ products.\n- 86k+ size cards, each with method, source, and what is counted (December 2026).",
     "contributions": [
       {
-        "type": "AI Integration",
-        "contribution": "Built tool-based Agentic RAG workflows bypassing the need for static vector stores.",
+        "type": "Method",
+        "contribution": "One method per size, from a consolidated menu. Farm sales, household spend, and import value stay separate.",
         "value_chain_position": "upstream"
       },
       {
-        "type": "Pipeline Orchestration",
-        "contribution": "Designed high-throughput data extraction using strictly enforced Zod schemas.",
+        "type": "Pipeline",
+        "contribution": "AI prepares the research. An analyst publishes. A draft is not a live size.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "Coverage",
+        "contribution": "Reused cleaned facts across 7 countries instead of starting from a new chat each time.",
         "value_chain_position": "downstream"
       }
     ],
     "key_results": [
       {
-        "label": "Workflow Automation",
-        "value": "90% Reduction",
-        "category": "Efficiency",
-        "description": "Dropped strategic manual research time per org/sector from hours to under a minute."
+        "label": "Countries (beta)",
+        "value": "7",
+        "category": "Coverage",
+        "description": "Bangladesh, Australia, Malaysia, Singapore, UAE, Qatar, Saudi Arabia."
       },
       {
-        "label": "Pipeline Throughput",
-        "value": "50+ Sectors",
-        "category": "Scale",
-        "description": "Processed thousands of market data points autonomously via dynamic web-based RAG."
+        "label": "Sectors",
+        "value": "98+",
+        "category": "Coverage",
+        "description": "Live on moncho.ai/sectors, December 2026."
+      },
+      {
+        "label": "Products",
+        "value": "18k+",
+        "category": "Coverage",
+        "description": "On the public graph, December 2026."
+      },
+      {
+        "label": "Size cards",
+        "value": "86k+",
+        "category": "Coverage",
+        "description": "Each card has a method, a source, and what is counted. Public open data, not private client files."
       }
     ],
     "tags": [
-      "mastra",
-      "agentic rag",
-      "vercel ai sdk",
-      "zod",
-      "tavily",
-      "exa api",
-      "typescript"
+      "market sizing",
+      "data provenance",
+      "sizing methods",
+      "official statistics",
+      "trade data",
+      "human-in-the-loop"
     ],
     "metrics": [],
     "company_url": "https://www.moncho.ai",
-    "project_url": null,
-    "report_url": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-1",
-    "demo_url": null,
+    "project_url": "https://www.moncho.ai/sectors",
+    "report_url": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-2-market-sizing-engine-v2",
+    "demo_url": "https://www.moncho.ai",
     "company_label": "Moncho.ai",
-    "project_label": null,
-    "report_label": "Moncho Agentic Workflow Blog",
-    "demo_label": null,
+    "project_label": "Sector library",
+    "report_label": "Sizing pipeline blog",
+    "demo_label": "Moncho.ai",
     "company_urls": [],
     "project_urls": [],
     "report_urls": [],
@@ -453,32 +498,44 @@
     "orderIndex": 1,
     "isUnlocked": true,
     "createdAt": "2026-03-23T12:21:07.385552+00:00",
-    "updatedAt": "2026-06-06T11:32:20.909247+00:00",
-    "projectType": "AI Engineering",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "projectType": "Market Sizing",
     "companyUrl": "https://www.moncho.ai",
-    "projectUrl": null,
-    "reportUrl": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-1",
-    "demoUrl": null,
+    "projectUrl": "https://www.moncho.ai/sectors",
+    "reportUrl": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-2-market-sizing-engine-v2",
+    "demoUrl": "https://www.moncho.ai",
     "companyLabel": "Moncho.ai",
-    "projectLabel": null,
-    "reportLabel": "Moncho Agentic Workflow Blog",
-    "demoLabel": null,
+    "projectLabel": "Sector library",
+    "reportLabel": "Sizing pipeline blog",
+    "demoLabel": "Moncho.ai",
     "companyUrls": [],
     "projectUrls": [],
     "reportUrls": [],
     "demoUrls": [],
     "keyResults": [
       {
-        "label": "Workflow Automation",
-        "value": "90% Reduction",
-        "category": "Efficiency",
-        "description": "Dropped strategic manual research time per org/sector from hours to under a minute."
+        "label": "Countries (beta)",
+        "value": "7",
+        "category": "Coverage",
+        "description": "Bangladesh, Australia, Malaysia, Singapore, UAE, Qatar, Saudi Arabia."
       },
       {
-        "label": "Pipeline Throughput",
-        "value": "50+ Sectors",
-        "category": "Scale",
-        "description": "Processed thousands of market data points autonomously via dynamic web-based RAG."
+        "label": "Sectors",
+        "value": "98+",
+        "category": "Coverage",
+        "description": "Live on moncho.ai/sectors, December 2026."
+      },
+      {
+        "label": "Products",
+        "value": "18k+",
+        "category": "Coverage",
+        "description": "On the public graph, December 2026."
+      },
+      {
+        "label": "Size cards",
+        "value": "86k+",
+        "category": "Coverage",
+        "description": "Each card has a method, a source, and what is counted. Public open data, not private client files."
       }
     ],
     "videoPoster": null,
@@ -1219,68 +1276,218 @@
   },
   {
     "id": "9f618897-9168-43ad-bafd-585d1bb68f31",
-    "title": "Moncho.ai Public Platform & CMS (admin)",
-    "year": 2025,
+    "title": "Market knowledge graph",
+    "year": 2026,
     "company": "Moncho",
-    "role": "Lead Full Stack Engineer",
-    "description": "Architected the central platform for Moncho.ai, bridging a high-performance public frontend for market exploration with a secure, real-time CMS for internal data governance.",
+    "role": "Founder",
+    "description": "A shared market model for the relationships among countries, sectors, firms, products, prices, trade, value chains, and skills. Sizing, chain maps, and Sherpa all read it.",
     "lessons": null,
-    "image_url": null,
+    "image_url": "/images/projects/moncho-ontology.jpg",
     "order_index": 3,
-    "category": "Platform Engineering",
+    "category": "Market Intelligence",
     "is_unlocked": true,
     "published": true,
     "created_at": "2026-03-23T12:21:07.385552+00:00",
-    "updated_at": "2026-06-06T11:29:46.145719+00:00",
+    "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
-    "project_type": "Full Stack Development",
-    "situation": "Needed a scalable architecture to serve complex, multi-dimensional market intelligence data to users while providing administrators a robust system to manage taxonomy and landscape structures.",
-    "task": "- Engineered the Next.js public application featuring interactive React components for dynamic market maps (e.g., Pricing Scatters, Ecosystem Maps).\n- Built a secure internal CMS using Supabase for real-time CRUD operations, role-based access control, and complex relational data modeling.",
-    "result": "- Launched a highly responsive platform enabling users to explore 50+ emerging market sectors visually.\n- Streamlined internal data management, allowing the core team to update landscapes and taxonomy instantly without developer intervention.",
+    "project_type": "Knowledge Graph",
+    "situation": "Chat and PDFs forget. The next person starts the market over. Growth Lab work talks about capabilities, product classifications, and know-how. We map the first two. Know-how is not a node on this graph yet.",
+    "task": "- Define the types and the links: countries, sectors, firms, products, prices, trade, value chains, skills and capabilities.\n- Join products to classifications (HS, GPC/GS1, and others).\n- Put skills and capabilities on chain nodes. Know-how, as Hausmann uses it, is not modeled yet.\n- Keep new records off the live map until an analyst publishes.",
+    "result": "- 451k+ market facts across 7 countries.\n- 758+ landscapes.\n- Empty prices stay empty (December 2026). Skills and capabilities sit on the map. Know-how does not, yet.",
     "contributions": [
       {
-        "type": "Architecture",
-        "contribution": "Designed the end-to-end full stack architecture connecting Next.js with PostgreSQL via Supabase.",
+        "type": "Ontology",
+        "contribution": "One shared market model: countries, sectors, firms, products, prices, trade, value chains, and skills.",
         "value_chain_position": "upstream"
       },
       {
-        "type": "Frontend Engineering",
-        "contribution": "Developed complex, highly interactive data visualization components.",
+        "type": "Growth Lab terms",
+        "contribution": "Skills and capabilities sit on chain nodes. Products join HS, GPC/GS1, and other classifications. Know-how is named, not modeled yet.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "Product surfaces",
+        "contribution": "Public maps, the analyst terminal, and Sherpa share the same graph.",
         "value_chain_position": "downstream"
       }
     ],
     "key_results": [
       {
-        "label": "Performance",
-        "value": "< 1.5s",
-        "category": "Speed",
-        "description": "Optimized core web vitals resulting in fast load times even on high-density data visualizations."
+        "label": "Market facts",
+        "value": "451k+",
+        "category": "Coverage",
+        "description": "Sourced observations on the public graph, December 2026."
       },
       {
-        "label": "Data Governance",
-        "value": "Unified CMS",
-        "category": "Operations",
-        "description": "Centralized all data management into a single, secure CMS dashboard."
+        "label": "Landscapes",
+        "value": "758+",
+        "category": "Coverage",
+        "description": "Market homes inside sectors, December 2026."
+      },
+      {
+        "label": "Model",
+        "value": "One graph",
+        "category": "Architecture",
+        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not a node yet."
+      },
+      {
+        "label": "Publish gate",
+        "value": "HITL",
+        "category": "Governance",
+        "description": "AI prepares. Analysts publish. Drafts are not live data."
       }
     ],
     "tags": [
-      "next.js",
-      "react",
-      "typescript",
-      "supabase",
-      "postgresql",
-      "tailwind css",
-      "system design"
+      "knowledge graph",
+      "market model",
+      "capabilities",
+      "product classifications",
+      "ontology",
+      "human-in-the-loop"
     ],
     "metrics": [],
     "company_url": "https://www.moncho.ai",
-    "project_url": null,
-    "report_url": null,
-    "demo_url": null,
+    "project_url": "https://www.moncho.ai/about",
+    "report_url": "https://www.moncho.ai/blog/why-moncho-ai-raison-d-etre",
+    "demo_url": "https://www.moncho.ai",
     "company_label": "Moncho.ai",
-    "project_label": null,
-    "report_label": null,
-    "demo_label": null,
+    "project_label": "How the model works",
+    "report_label": "Why Moncho",
+    "demo_label": "Moncho.ai",
+    "company_urls": [],
+    "project_urls": [],
+    "report_urls": [],
+    "demo_urls": [],
+    "video_poster": null,
+    "video_fallback": null,
+    "imageUrl": "/images/projects/moncho-ontology.jpg",
+    "orderIndex": 3,
+    "isUnlocked": true,
+    "createdAt": "2026-03-23T12:21:07.385552+00:00",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "projectType": "Knowledge Graph",
+    "companyUrl": "https://www.moncho.ai",
+    "projectUrl": "https://www.moncho.ai/about",
+    "reportUrl": "https://www.moncho.ai/blog/why-moncho-ai-raison-d-etre",
+    "demoUrl": "https://www.moncho.ai",
+    "companyLabel": "Moncho.ai",
+    "projectLabel": "How the model works",
+    "reportLabel": "Why Moncho",
+    "demoLabel": "Moncho.ai",
+    "companyUrls": [],
+    "projectUrls": [],
+    "reportUrls": [],
+    "demoUrls": [],
+    "keyResults": [
+      {
+        "label": "Market facts",
+        "value": "451k+",
+        "category": "Coverage",
+        "description": "Sourced observations on the public graph, December 2026."
+      },
+      {
+        "label": "Landscapes",
+        "value": "758+",
+        "category": "Coverage",
+        "description": "Market homes inside sectors, December 2026."
+      },
+      {
+        "label": "Model",
+        "value": "One graph",
+        "category": "Architecture",
+        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not a node yet."
+      },
+      {
+        "label": "Publish gate",
+        "value": "HITL",
+        "category": "Governance",
+        "description": "AI prepares. Analysts publish. Drafts are not live data."
+      }
+    ],
+    "videoPoster": null,
+    "videoFallback": null,
+    "collaborators": []
+  },
+  {
+    "id": "bc5bde93-ad8a-41c4-be3a-382055d74ecf",
+    "title": "Sherpa retrieval pipeline",
+    "year": 2026,
+    "company": "Moncho",
+    "role": "Founder",
+    "description": "Ask a market question. Sherpa answers from reviewed facts, with sources. It will not invent a dollar.",
+    "lessons": null,
+    "image_url": null,
+    "order_index": 4,
+    "category": "Market Intelligence",
+    "is_unlocked": true,
+    "published": true,
+    "created_at": "2026-12-11T00:00:00.000Z",
+    "updated_at": "2026-12-11T00:00:00.000Z",
+    "phase": "Scale",
+    "project_type": "AI Research Assistant",
+    "situation": "Ordinary chat rebuilds a market from the open web each time. The number drifts. Fees appear from nowhere.",
+    "task": "- Understand the question, pull reviewed evidence, then write.\n- Prefer a published size when one matches.\n- Show sources. Say when the evidence is not enough.",
+    "result": "- Live at moncho.ai/sherpa.\n- Uses the same graph as sizing and value chains.\n- Drafts stay labeled. Missing evidence is said aloud.",
+    "contributions": [
+      {
+        "type": "Retrieval",
+        "contribution": "Retrieve reviewed facts before writing an answer.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "Guardrails",
+        "contribution": "Prefer published sizes. Refuse a number the facts cannot support.",
+        "value_chain_position": "upstream"
+      },
+      {
+        "type": "Ops",
+        "contribution": "Keep sources, quality checks, and cost visible when models change.",
+        "value_chain_position": "downstream"
+      }
+    ],
+    "key_results": [
+      {
+        "label": "Answer path",
+        "value": "Retrieve, then write",
+        "category": "Method",
+        "description": "Reads reviewed facts. Does not guess from the open web."
+      },
+      {
+        "label": "Published cards",
+        "value": "Preferred",
+        "category": "Provenance",
+        "description": "Uses a matching published size and shows the source."
+      },
+      {
+        "label": "Unsupported dollars",
+        "value": "Refused",
+        "category": "Guardrail",
+        "description": "No invented fee. Missing evidence is said aloud."
+      },
+      {
+        "label": "Interface",
+        "value": "Ask Sherpa",
+        "category": "Product",
+        "description": "moncho.ai/sherpa, on the same graph as sizing and value chains."
+      }
+    ],
+    "tags": [
+      "sherpa",
+      "retrieval",
+      "provenance",
+      "evals",
+      "agentic workflow",
+      "human-in-the-loop"
+    ],
+    "metrics": [],
+    "company_url": "https://www.moncho.ai",
+    "project_url": "https://www.moncho.ai/sherpa",
+    "report_url": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-3-sherpa-pipeline",
+    "demo_url": "https://www.moncho.ai/sherpa",
+    "company_label": "Moncho.ai",
+    "project_label": "Ask Sherpa",
+    "report_label": "Sherpa pipeline blog",
+    "demo_label": "Ask Sherpa",
     "company_urls": [],
     "project_urls": [],
     "report_urls": [],
@@ -1288,35 +1495,47 @@
     "video_poster": null,
     "video_fallback": null,
     "imageUrl": null,
-    "orderIndex": 3,
+    "orderIndex": 4,
     "isUnlocked": true,
-    "createdAt": "2026-03-23T12:21:07.385552+00:00",
-    "updatedAt": "2026-06-06T11:29:46.145719+00:00",
-    "projectType": "Full Stack Development",
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "projectType": "AI Research Assistant",
     "companyUrl": "https://www.moncho.ai",
-    "projectUrl": null,
-    "reportUrl": null,
-    "demoUrl": null,
+    "projectUrl": "https://www.moncho.ai/sherpa",
+    "reportUrl": "https://www.moncho.ai/blog/monchos-agentic-workflow-part-3-sherpa-pipeline",
+    "demoUrl": "https://www.moncho.ai/sherpa",
     "companyLabel": "Moncho.ai",
-    "projectLabel": null,
-    "reportLabel": null,
-    "demoLabel": null,
+    "projectLabel": "Ask Sherpa",
+    "reportLabel": "Sherpa pipeline blog",
+    "demoLabel": "Ask Sherpa",
     "companyUrls": [],
     "projectUrls": [],
     "reportUrls": [],
     "demoUrls": [],
     "keyResults": [
       {
-        "label": "Performance",
-        "value": "< 1.5s",
-        "category": "Speed",
-        "description": "Optimized core web vitals resulting in fast load times even on high-density data visualizations."
+        "label": "Answer path",
+        "value": "Retrieve, then write",
+        "category": "Method",
+        "description": "Reads reviewed facts. Does not guess from the open web."
       },
       {
-        "label": "Data Governance",
-        "value": "Unified CMS",
-        "category": "Operations",
-        "description": "Centralized all data management into a single, secure CMS dashboard."
+        "label": "Published cards",
+        "value": "Preferred",
+        "category": "Provenance",
+        "description": "Uses a matching published size and shows the source."
+      },
+      {
+        "label": "Unsupported dollars",
+        "value": "Refused",
+        "category": "Guardrail",
+        "description": "No invented fee. Missing evidence is said aloud."
+      },
+      {
+        "label": "Interface",
+        "value": "Ask Sherpa",
+        "category": "Product",
+        "description": "moncho.ai/sherpa, on the same graph as sizing and value chains."
       }
     ],
     "videoPoster": null,

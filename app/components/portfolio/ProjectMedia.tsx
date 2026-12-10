@@ -4,8 +4,18 @@ import { Project } from '../../../types/project';
 import PerformanceOptimizedImage from '../PerformanceOptimizedImage';
 import AutoVideo from '../AutoVideo';
 import { isValidImageUrl } from '../../../lib/utils/imageValidation';
+import { MONCHO_CHAIN_ID } from '../../../lib/monchoDisplay';
+import ValueChainNodeVisual from './ValueChainNodeVisual';
 
 export default function ProjectMedia({ project, isMobile }: { project: Project; isMobile: boolean }) {
+  if (project.id === MONCHO_CHAIN_ID) {
+    return (
+      <div className={`${isMobile ? 'mb-6' : 'mb-6 lg:mb-8'} w-full max-w-4xl mx-auto`}>
+        <ValueChainNodeVisual />
+      </div>
+    );
+  }
+
   if (!isValidImageUrl(project.imageUrl) || !project.imageUrl) {
     return null;
   }
@@ -38,6 +48,37 @@ export default function ProjectMedia({ project, isMobile }: { project: Project; 
               priority={true}
             />
           </div>
+        )
+      ) : project.imageUrl.includes('moncho-ontology') ? (
+        isMobile ? (
+          <figure className="w-full">
+            <PerformanceOptimizedImage
+              src={project.imageUrl}
+              alt="Moncho ontology: semantic grammar, structural graph, and evidence layer, using a Bangladesh RMG walkthrough"
+              width={1024}
+              height={682}
+              sizes="(max-width: 768px) 100vw, 1024px"
+              quality={75}
+            />
+            <figcaption className="mt-2 text-xs text-center text-gray-500">
+              Ontology: types and predicates, instances, and sourced facts. Bangladesh RMG walkthrough.
+            </figcaption>
+          </figure>
+        ) : (
+          <figure className="w-full max-w-5xl mx-auto">
+            <PerformanceOptimizedImage
+              src={project.imageUrl}
+              alt="Moncho ontology: semantic grammar, structural graph, and evidence layer, using a Bangladesh RMG walkthrough"
+              width={1024}
+              height={682}
+              sizes="(max-width: 1200px) 90vw, 1024px"
+              quality={75}
+              priority={true}
+            />
+            <figcaption className="mt-2 text-xs text-center text-gray-500">
+              Ontology: types and predicates, instances, and sourced facts. Bangladesh RMG walkthrough.
+            </figcaption>
+          </figure>
         )
       ) : project.imageUrl.includes('.webm') || project.imageUrl.includes('.mp4') ? (
         isMobile ? (

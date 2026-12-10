@@ -1,5 +1,6 @@
 import { Project } from '../types/project';
 import { applyIdrcDisplay } from './idrcDisplay';
+import { applyMonchoDisplay } from './monchoDisplay';
 import { FLAGSHIP_IDS, FLAGSHIP_TITLES, getWorkTagsForProject } from './workTags';
 
 export function displayRole(role: string | undefined): string | undefined {
@@ -29,16 +30,15 @@ export function pinFlagshipProjects(projects: Project[]): Project[] {
 }
 
 export function decorateProjects(projects: Project[]): Project[] {
-  const withDisplay = projects.map((project) => {
-    const withRole = {
-      ...project,
-      role: displayRole(project.role) ?? project.role,
-    };
-    const withIdrc = applyIdrcDisplay(withRole);
-    return {
-      ...withIdrc,
-      workTags: getWorkTagsForProject(withIdrc),
-    };
-  });
-  return pinFlagshipProjects(withDisplay);
+  const withRoles = projects.map((project) => ({
+    ...project,
+    role: displayRole(project.role) ?? project.role,
+  }));
+  const withIdrc = withRoles.map(applyIdrcDisplay);
+  const withMoncho = applyMonchoDisplay(withIdrc);
+  const withTags = withMoncho.map((project) => ({
+    ...project,
+    workTags: getWorkTagsForProject(project),
+  }));
+  return pinFlagshipProjects(withTags);
 }

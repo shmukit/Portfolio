@@ -2,9 +2,10 @@ export const WORK_TAGS = ['Product', 'Research', 'Analysis', 'AI'] as const;
 export type WorkTag = (typeof WORK_TAGS)[number];
 
 export const FLAGSHIP_TITLES = [
-  'Agentic Search, Data Automation & HITL Pipelines',
-  'Analyst Dashboard & Data Terminal',
-  'Moncho.ai Public Platform & CMS (admin)',
+  'Market sizing with data provenance',
+  'Value chain analysis',
+  'Market knowledge graph',
+  'Sherpa retrieval pipeline',
   'Health Data Copilot',
 ] as const;
 
@@ -12,6 +13,7 @@ export const FLAGSHIP_IDS = [
   'e40c2d0c-5918-4f01-8c25-54457d1c3d35',
   '01e24e49-8441-433d-8acd-f66bae37f315',
   '9f618897-9168-43ad-bafd-585d1bb68f31',
+  'bc5bde93-ad8a-41c4-be3a-382055d74ecf',
   '94668852-c4da-4d92-85ea-9e275e1ef3e4',
 ] as const;
 
@@ -21,7 +23,8 @@ const WORK_TAGS_BY_ID: Record<string, WorkTag[]> = {
   '4d1d38e4-5fe8-4b8f-9b05-46049011ea76': ['Product', 'AI'],
   '6665081a-dd35-4fe7-ac0a-ec2886cce3b5': ['Product'],
   '35acac9a-c75b-4f11-a023-78d238accf08': ['Product'],
-  '9f618897-9168-43ad-bafd-585d1bb68f31': ['Product', 'AI'],
+  '9f618897-9168-43ad-bafd-585d1bb68f31': ['Product', 'Analysis', 'AI'],
+  'bc5bde93-ad8a-41c4-be3a-382055d74ecf': ['Product', 'Analysis', 'AI'],
   'b33013ab-ce46-4757-8653-049c3a892412': ['Product'],
   '1c04c3aa-d61b-4bc9-9984-74eac1cd0e99': ['Product'],
   'e1f70ba7-585b-4895-b5c4-5ca35136fb77': ['Product'],
@@ -29,8 +32,8 @@ const WORK_TAGS_BY_ID: Record<string, WorkTag[]> = {
   'd31b5b0b-7055-45d6-ba2a-e857cc7fe859': ['Product'],
   '34f858ee-96a4-4e9e-a30d-f20fb79bff8f': ['Product', 'Research'],
   '94668852-c4da-4d92-85ea-9e275e1ef3e4': ['Product', 'Analysis', 'AI'],
-  '01e24e49-8441-433d-8acd-f66bae37f315': ['Product', 'Analysis', 'AI'],
-  'e40c2d0c-5918-4f01-8c25-54457d1c3d35': ['Product', 'Analysis', 'AI'],
+  '01e24e49-8441-433d-8acd-f66bae37f315': ['Analysis', 'Research', 'AI'],
+  'e40c2d0c-5918-4f01-8c25-54457d1c3d35': ['Analysis', 'Product', 'AI'],
   '719045d8-21f8-461f-83c9-f2ac91a271b9': ['Product', 'Analysis'],
   'a3dd4a3e-d144-4ee2-bdf1-ead1dbc2e91f': ['Product', 'Analysis'],
   'be82af94-bbe2-42e7-8d00-3fca701dad03': ['Product', 'Analysis'],
@@ -51,7 +54,8 @@ const WORK_TAGS_BY_TITLE: Record<string, WorkTag[]> = {
   'GenAI English Speaking Feature': ['Product', 'AI'],
   'Gamification: Financial Literacy Course': ['Product'],
   'In Stealth Edtech Platform (A/O Levels - B2C)': ['Product'],
-  'Moncho.ai Public Platform & CMS (admin)': ['Product', 'AI'],
+  'Market knowledge graph': ['Product', 'Analysis', 'AI'],
+  'Sherpa retrieval pipeline': ['Product', 'Analysis', 'AI'],
   'HSEP Florida State University': ['Product'],
   'Gamification System': ['Product'],
   'Course Rating System': ['Product'],
@@ -59,8 +63,8 @@ const WORK_TAGS_BY_TITLE: Record<string, WorkTag[]> = {
   'Quizards – Bangla Edutainment Platform': ['Product'],
   'Unibiome (France)': ['Product', 'Research'],
   'Health Data Copilot': ['Product', 'Analysis', 'AI'],
-  'Analyst Dashboard & Data Terminal': ['Product', 'Analysis', 'AI'],
-  'Agentic Search, Data Automation & HITL Pipelines': ['Product', 'Analysis', 'AI'],
+  'Value chain analysis': ['Analysis', 'Research', 'AI'],
+  'Market sizing with data provenance': ['Analysis', 'Product', 'AI'],
   'Page Loading Time Optimization': ['Product', 'Analysis'],
   'Leads Collection Management': ['Product', 'Analysis'],
   'Certificate Sharing Journey Optimization': ['Product', 'Analysis'],

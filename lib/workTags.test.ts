@@ -14,7 +14,7 @@ import { Project } from '../types/project';
 describe('work tags', () => {
   it('assigns 1–3 allowed tags to every mapped project', () => {
     const assignments = workTagAssignments();
-    expect(assignments.length).toBe(27);
+    expect(assignments.length).toBe(28);
 
     for (const [title, tags] of assignments) {
       const error = validateWorkTags(tags);
@@ -42,9 +42,10 @@ describe('work tags', () => {
     const projects = [
       { id: 'a', title: 'Assessment Content Automation Workflow' },
       { id: 'h', title: 'Health Data Copilot' },
-      { id: 'd', title: 'Analyst Dashboard & Data Terminal' },
-      { id: 's', title: 'Agentic Search, Data Automation & HITL Pipelines' },
-      { id: 'm', title: 'Moncho.ai Public Platform & CMS (admin)' },
+      { id: 'd', title: 'Value chain analysis' },
+      { id: 's', title: 'Market sizing with data provenance' },
+      { id: 'm', title: 'Market knowledge graph' },
+      { id: 'p', title: 'Sherpa retrieval pipeline' },
       { id: 'g', title: 'Group Guidance/Roadmaps' },
     ] as Project[];
 
@@ -112,5 +113,49 @@ describe('work tags', () => {
     expect(getWorkTagsForTitle('GenAI English Speaking Feature')).toEqual(['Product', 'AI']);
     expect(getWorkTagsForTitle('Unibiome (France)')).toEqual(['Product', 'Research']);
     expect(getWorkTagsForTitle('10MS Brand Recall Survey')).toEqual(['Research', 'Analysis']);
+  });
+
+  it('replaces the three Moncho engineering cards with method-led work', () => {
+    const decorated = decorateProjects([
+      {
+        id: 'e40c2d0c-5918-4f01-8c25-54457d1c3d35',
+        title: 'Agentic Search, Data Automation & HITL Pipelines',
+        year: 2026,
+        role: 'AI/Backend Engineer',
+        company: 'Moncho',
+        description: 'stale agentic rag copy',
+      },
+      {
+        id: '01e24e49-8441-433d-8acd-f66bae37f315',
+        title: 'Analyst Dashboard & Data Terminal',
+        year: 2026,
+        role: 'Full Stack Engineer',
+        company: 'Moncho',
+      },
+      {
+        id: '9f618897-9168-43ad-bafd-585d1bb68f31',
+        title: 'Moncho.ai Public Platform & CMS (admin)',
+        year: 2025,
+        role: 'Lead Full Stack Engineer',
+        company: 'Moncho',
+      },
+    ]);
+
+    expect(decorated.map((project) => project.title)).toEqual([
+      'Market sizing with data provenance',
+      'Value chain analysis',
+      'Market knowledge graph',
+      'Sherpa retrieval pipeline',
+    ]);
+    expect(decorated[0].role).toBe('Founder');
+    expect(decorated[0].description).toMatch(/data provenance/);
+    expect(decorated[0].description).toMatch(/86k\+ size cards/);
+    expect(decorated[1].description).toMatch(/economic activity|GPC\/GS1/i);
+    expect(decorated[2].description).toMatch(/shared market model|skills/i);
+    expect(decorated[2].imageUrl).toBe('/images/projects/moncho-ontology.jpg');
+    expect(decorated[3].id).toBe('bc5bde93-ad8a-41c4-be3a-382055d74ecf');
+    expect(decorated[0].workTags).toEqual(['Analysis', 'Product', 'AI']);
+    expect(decorated[1].workTags).toEqual(['Analysis', 'Research', 'AI']);
+    expect(decorated[3].workTags).toEqual(['Product', 'Analysis', 'AI']);
   });
 });

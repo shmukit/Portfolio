@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getProjects } from '../../../lib/getProjects';
 import { generateSlug } from '../../../lib/projectSlug';
 import ProjectContent from '../../components/ProjectContent';
+import ProjectMedia from '../../components/portfolio/ProjectMedia';
 import { deepDiveProjects, invitationProjects } from '../../data/resources';
 import { Project } from '../../../types/project';
 
@@ -76,6 +77,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               <span>{project.year}</span>
             </div>
             
+            <ProjectMedia project={project} isMobile={false} />
             <ProjectContent project={project} theme="dark" />
           </div>
         </div>
