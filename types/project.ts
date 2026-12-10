@@ -57,7 +57,7 @@ export interface Project {
 export interface Contribution {
   contribution: string;
   value_chain_position: 'upstream' | 'downstream';
-  type: 'Data Analysis' | 'UX Design' | 'Decision Strategy';
+  type: string;
 }
 
 export interface KeyResult {

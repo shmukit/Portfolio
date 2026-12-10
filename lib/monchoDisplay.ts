@@ -8,11 +8,8 @@ export const MONCHO_SHERPA_ID = 'bc5bde93-ad8a-41c4-be3a-382055d74ecf';
 const sharedLinks = {
   company: 'Moncho',
   companyUrl: 'https://www.moncho.ai',
-  company_url: 'https://www.moncho.ai',
   companyLabel: 'Moncho.ai',
-  company_label: 'Moncho.ai',
   isUnlocked: true,
-  is_unlocked: true,
   published: true,
   phase: 'Scale',
 } as const;
@@ -32,10 +29,8 @@ const sizing: Overlay = {
   role: 'Founder',
   ...sharedLinks,
   orderIndex: 1,
-  order_index: 1,
   category: 'Market Intelligence',
   projectType: 'Market Sizing',
-  project_type: 'Market Sizing',
   description:
     'Market sizing with data provenance. Farm sales are not household spend. The method follows the evidence: reported sales, volume times a sourced price, value added, spend, or import value. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.',
   situation:
@@ -99,17 +94,11 @@ const sizing: Overlay = {
     },
   ],
   projectUrl: 'https://www.moncho.ai/sectors',
-  project_url: 'https://www.moncho.ai/sectors',
   projectLabel: 'Sector library',
-  project_label: 'Sector library',
   reportUrl: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-2-market-sizing-engine-v2',
-  report_url: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-2-market-sizing-engine-v2',
   reportLabel: 'Sizing pipeline blog',
-  report_label: 'Sizing pipeline blog',
   demoUrl: 'https://www.moncho.ai',
-  demo_url: 'https://www.moncho.ai',
   demoLabel: 'Moncho.ai',
-  demo_label: 'Moncho.ai',
 };
 
 const chain: Overlay = {
@@ -119,10 +108,8 @@ const chain: Overlay = {
   role: 'Founder',
   ...sharedLinks,
   orderIndex: 2,
-  order_index: 2,
   category: 'Market Intelligence',
   projectType: 'Value Chain Analysis',
-  project_type: 'Value Chain Analysis',
   description:
     'Value chain maps broken into economic activity nodes. Each node holds input and output products, skills, firms, and the size captured at that step. Product codes can be HS, GPC/GS1, or another classification.',
   situation:
@@ -186,17 +173,11 @@ const chain: Overlay = {
     },
   ],
   projectUrl: 'https://www.moncho.ai/sectors',
-  project_url: 'https://www.moncho.ai/sectors',
   projectLabel: 'Sector library',
-  project_label: 'Sector library',
   reportUrl: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-1',
-  report_url: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-1',
   reportLabel: 'Organization mapping blog',
-  report_label: 'Organization mapping blog',
   demoUrl: 'https://www.moncho.ai',
-  demo_url: 'https://www.moncho.ai',
   demoLabel: 'Moncho.ai',
-  demo_label: 'Moncho.ai',
 };
 
 const graph: Overlay = {
@@ -206,16 +187,13 @@ const graph: Overlay = {
   role: 'Founder',
   ...sharedLinks,
   orderIndex: 3,
-  order_index: 3,
   category: 'Market Intelligence',
   projectType: 'Knowledge Graph',
-  project_type: 'Knowledge Graph',
   description:
     'A shared market model for the relationships among countries, sectors, firms, products, prices, trade, value chains, and skills. Sizing, chain maps, and Sherpa all read it.',
   situation:
     'Chat and PDFs forget. The next person starts the market over. Growth Lab work talks about capabilities, product classifications, and know-how. We map the first two. Know-how is not a node on this graph yet.',
   imageUrl: '/images/projects/moncho-ontology.jpg',
-  image_url: '/images/projects/moncho-ontology.jpg',
   task:
     '- Define the types and the links: countries, sectors, firms, products, prices, trade, value chains, skills and capabilities.\n- Join products to classifications (HS, GPC/GS1, and others).\n- Put skills and capabilities on chain nodes. Know-how, as Hausmann uses it, is not modeled yet.\n- Keep new records off the live map until an analyst publishes.',
   result:
@@ -275,17 +253,11 @@ const graph: Overlay = {
     },
   ],
   projectUrl: 'https://www.moncho.ai/about',
-  project_url: 'https://www.moncho.ai/about',
   projectLabel: 'How the model works',
-  project_label: 'How the model works',
   reportUrl: 'https://www.moncho.ai/blog/why-moncho-ai-raison-d-etre',
-  report_url: 'https://www.moncho.ai/blog/why-moncho-ai-raison-d-etre',
   reportLabel: 'Why Moncho',
-  report_label: 'Why Moncho',
   demoUrl: 'https://www.moncho.ai',
-  demo_url: 'https://www.moncho.ai',
   demoLabel: 'Moncho.ai',
-  demo_label: 'Moncho.ai',
 };
 
 const sherpa: Overlay = {
@@ -295,10 +267,8 @@ const sherpa: Overlay = {
   role: 'Founder',
   ...sharedLinks,
   orderIndex: 4,
-  order_index: 4,
   category: 'Market Intelligence',
   projectType: 'AI Research Assistant',
-  project_type: 'AI Research Assistant',
   description:
     'Ask a market question. Sherpa answers from reviewed facts, with sources. It will not invent a dollar.',
   situation:
@@ -362,26 +332,14 @@ const sherpa: Overlay = {
     },
   ],
   projectUrl: 'https://www.moncho.ai/sherpa',
-  project_url: 'https://www.moncho.ai/sherpa',
   projectLabel: 'Ask Sherpa',
-  project_label: 'Ask Sherpa',
   reportUrl: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-3-sherpa-pipeline',
-  report_url: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-3-sherpa-pipeline',
   reportLabel: 'Sherpa pipeline blog',
-  report_label: 'Sherpa pipeline blog',
   demoUrl: 'https://www.moncho.ai/sherpa',
-  demo_url: 'https://www.moncho.ai/sherpa',
   demoLabel: 'Ask Sherpa',
-  demo_label: 'Ask Sherpa',
   createdAt: '2026-12-11T00:00:00.000Z',
-  created_at: '2026-12-11T00:00:00.000Z',
   updatedAt: '2026-12-11T00:00:00.000Z',
-  updated_at: '2026-12-11T00:00:00.000Z',
-  imageUrl: undefined,
-  image_url: null,
-  lessons: null,
   collaborators: [],
-  metrics: [],
 };
 
 export const MONCHO_OVERLAYS: Overlay[] = [sizing, chain, graph, sherpa];
