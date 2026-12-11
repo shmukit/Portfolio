@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import CvChooserTooltip from "./CvChooserTooltip";
 
 const iconsMap: Record<string, string[]> = {
   cv: ["📄", "📄", "📄", "📑"],
@@ -34,9 +35,10 @@ interface BurstParam {
 export default function AnimatedCTA({ type, label, href, theme = 'light', onClick, hasAnimated = false }: AnimatedCTAProps) {
   const [hovered, setHovered] = useState(false);
   const [burstParams, setBurstParams] = useState<BurstParam[] | null>(null);
-  const [showEmailTooltip, setShowEmailTooltip] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"email" | "cv" | null>(null);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const menuContainerRef = useRef<HTMLDivElement>(null);
   const copyResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const items = iconsMap[type] || [];
   const emailAddresses = ["shazzadhossainmukit@gmail.com", "mukit@moncho.ai"];
@@ -94,19 +96,19 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
   };
 
   useEffect(() => {
-    if (!showEmailTooltip) {
+    if (!openMenu) {
       return;
     }
 
     const handleOutsideClick = (event: MouseEvent) => {
-      if (tooltipRef.current && !tooltipRef.current.contains(event.target as Node)) {
-        setShowEmailTooltip(false);
+      if (menuContainerRef.current && !menuContainerRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
       }
     };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setShowEmailTooltip(false);
+        setOpenMenu(null);
       }
     };
 
@@ -117,7 +119,7 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [showEmailTooltip]);
+  }, [openMenu]);
 
   useEffect(() => {
     return () => {
@@ -127,8 +129,10 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
     };
   }, []);
 
+  const isChooser = type === "email" || type === "cv";
+
   return (
-    <div className="relative inline-block">
+    <div className="relative inline-block" ref={menuContainerRef}>
       {/*
         Use a real <a> for the control so ARIA attributes SSR the same as the client.
         motion.a can omit aria-* on the server, which triggers hydration mismatches.
@@ -151,9 +155,9 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
           onMouseEnter={handlePointerEnter}
           onMouseLeave={handlePointerLeave}
           onClick={(e) => {
-            if (type === 'email') {
+            if (type === 'email' || type === 'cv') {
               e.preventDefault();
-              setShowEmailTooltip((prev) => !prev);
+              setOpenMenu((prev) => (prev === type ? null : type));
               return;
             }
 
@@ -162,9 +166,15 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
               onClick();
             }
           }}
-          aria-label={type === 'email' ? 'Open email copy tooltip' : undefined}
-          aria-expanded={type === 'email' ? showEmailTooltip : undefined}
-          aria-haspopup={type === 'email' ? 'dialog' : undefined}
+          aria-label={
+            type === 'email'
+              ? 'Open email copy tooltip'
+              : type === 'cv'
+                ? 'Open CV options'
+                : undefined
+          }
+          aria-expanded={isChooser ? openMenu === type : undefined}
+          aria-haspopup={isChooser ? 'dialog' : undefined}
           className={`group relative text-sm font-medium transition-all duration-150 inline-flex items-center ${
             theme === 'dark'
               ? 'text-gray-200 hover:text-white'
@@ -175,7 +185,11 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
         </a>
       </motion.div>
 
-      {type === 'email' && showEmailTooltip && (
+      {type === 'cv' && openMenu === 'cv' ? (
+        <CvChooserTooltip theme={theme} onPick={() => setOpenMenu(null)} />
+      ) : null}
+
+      {type === 'email' && openMenu === 'email' && (
         <div
           ref={tooltipRef}
           role="dialog"
@@ -187,11 +201,11 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
             transform: 'translateX(-50%)',
             zIndex: 60,
             minWidth: '290px',
-            backgroundColor: '#1e293b',
+            backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
             borderRadius: '14px',
-            border: '1px solid rgba(255,255,255,0.12)',
+            border: theme === 'dark' ? '1px solid rgba(255,255,255,0.12)' : '1px solid #e5e7eb',
             padding: '12px 14px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.45)',
+            boxShadow: theme === 'dark' ? '0 20px 40px rgba(0,0,0,0.45)' : '0 12px 32px rgba(0,0,0,0.12)',
           }}
         >
           {/* downward CSS-triangle tail */}
@@ -206,13 +220,13 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
               height: 0,
               borderLeft: '8px solid transparent',
               borderRight: '8px solid transparent',
-              borderTop: '8px solid #1e293b',
+              borderTop: theme === 'dark' ? '8px solid #1e293b' : '8px solid #ffffff',
             }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {emailAddresses.map((emailAddress) => (
               <div key={emailAddress} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                <span style={{ fontSize: '12px', color: '#f1f5f9', whiteSpace: 'nowrap' }}>{emailAddress}</span>
+                <span style={{ fontSize: '12px', color: theme === 'dark' ? '#f1f5f9' : '#1f2937', whiteSpace: 'nowrap' }}>{emailAddress}</span>
                 <button
                   type="button"
                   onClick={() => copyEmail(emailAddress)}
@@ -222,10 +236,10 @@ export default function AnimatedCTA({ type, label, href, theme = 'light', onClic
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
-                    backgroundColor: copiedEmail === emailAddress ? '#15803d' : '#334155',
-                    color: '#f1f5f9',
+                    backgroundColor: copiedEmail === emailAddress ? '#15803d' : theme === 'dark' ? '#334155' : '#f3f4f6',
+                    color: copiedEmail === emailAddress || theme === 'dark' ? '#f1f5f9' : '#1f2937',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255,255,255,0.18)',
+                    border: theme === 'dark' ? '1px solid rgba(255,255,255,0.18)' : '1px solid #e5e7eb',
                     padding: '4px 10px',
                     fontSize: '11px',
                     fontWeight: 500,

@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { iconHover, iconTap } from '../../lib/utils/animations';
 import HeroCards from './HeroCards';
+import CvChooserTooltip from './CvChooserTooltip';
 
 // Removed unused AnimatedCTA import
 
@@ -18,9 +19,11 @@ interface MobileHeaderProps {
 
 export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, onOpenInvitations, onOpenDeepDives }: MobileHeaderProps) {
   const [showEmailTooltip, setShowEmailTooltip] = useState(false);
+  const [showCvTooltip, setShowCvTooltip] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const emailTooltipRef = useRef<HTMLDivElement>(null);
   const emailContainerRef = useRef<HTMLDivElement>(null);
+  const cvContainerRef = useRef<HTMLDivElement>(null);
   const copyResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const emailAddresses = ["shazzadhossainmukit@gmail.com", "mukit@moncho.ai"];
 
@@ -60,19 +63,24 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
   };
 
   useEffect(() => {
-    if (!showEmailTooltip) {
+    if (!showEmailTooltip && !showCvTooltip) {
       return;
     }
 
     const handleOutsideClick = (event: MouseEvent) => {
-      if (emailContainerRef.current && !emailContainerRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (showEmailTooltip && emailContainerRef.current && !emailContainerRef.current.contains(target)) {
         setShowEmailTooltip(false);
+      }
+      if (showCvTooltip && cvContainerRef.current && !cvContainerRef.current.contains(target)) {
+        setShowCvTooltip(false);
       }
     };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setShowEmailTooltip(false);
+        setShowCvTooltip(false);
       }
     };
 
@@ -83,7 +91,7 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [showEmailTooltip]);
+  }, [showEmailTooltip, showCvTooltip]);
 
   useEffect(() => {
     return () => {
@@ -199,15 +207,22 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
           </Suspense>
 
           <Suspense fallback={<div className="w-8 h-8 bg-gray-200 rounded-full animate-pulse" />}>
-            <motion.div
-              whileHover={iconHover}
-              whileTap={iconTap}
-              className="flex flex-col items-center justify-center gap-1"
+            <div
+              className="relative flex flex-col items-center justify-center gap-1"
+              ref={cvContainerRef}
             >
-              <a
-                href="https://drive.google.com/file/d/1c845mjNezP856-Tu57qJjesFghtJHi5a/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+              <div className="relative">
+              <motion.button
+                type="button"
+                whileHover={iconHover}
+                whileTap={iconTap}
+                onClick={() => {
+                  setShowEmailTooltip(false);
+                  setShowCvTooltip((prev) => !prev);
+                }}
+                aria-label="Open CV options"
+                aria-expanded={showCvTooltip}
+                aria-haspopup="dialog"
                 className={`group relative text-sm font-medium transition-all duration-150 inline-flex items-center justify-center w-8 h-8 ${
                   theme === 'dark'
                     ? 'text-gray-200 hover:text-white'
@@ -264,26 +279,37 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
                     strokeLinejoin="round"
                   />
                 </svg>
-              </a>
+              </motion.button>
+              {showCvTooltip ? (
+                <CvChooserTooltip
+                  align="start"
+                  theme={theme}
+                  onPick={() => setShowCvTooltip(false)}
+                />
+              ) : null}
+              </div>
               <span className={`text-[10px] font-medium leading-none ${
                 theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
               }`}>
-                Resume
+                CV
               </span>
-            </motion.div>
+            </div>
           </Suspense>
 
           <Suspense fallback={<div className="w-8 h-8 bg-gray-200 rounded-full animate-pulse" />}>
-            <motion.div
-              whileHover={iconHover}
-              whileTap={iconTap}
+            <div
               className="relative flex flex-col items-center justify-center gap-1"
               ref={emailContainerRef}
             >
               <div className="relative">
-                <button
+                <motion.button
                   type="button"
-                  onClick={() => setShowEmailTooltip((prev) => !prev)}
+                  whileHover={iconHover}
+                  whileTap={iconTap}
+                  onClick={() => {
+                    setShowCvTooltip(false);
+                    setShowEmailTooltip((prev) => !prev);
+                  }}
                   aria-label="Open email copy tooltip"
                   aria-expanded={showEmailTooltip}
                   aria-haspopup="dialog"
@@ -316,7 +342,7 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
                       strokeLinejoin="round"
                     />
                   </svg>
-                </button>
+                </motion.button>
 
                 {showEmailTooltip && (
                   <div
@@ -330,11 +356,11 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
                       transform: 'translateX(-50%)',
                       zIndex: 60,
                       minWidth: '240px',
-                      backgroundColor: '#1e293b',
+                      backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
                       borderRadius: '14px',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      border: theme === 'dark' ? '1px solid rgba(255,255,255,0.12)' : '1px solid #e5e7eb',
                       padding: '12px 14px',
-                      boxShadow: '0 20px 40px rgba(0,0,0,0.45)',
+                      boxShadow: theme === 'dark' ? '0 20px 40px rgba(0,0,0,0.45)' : '0 12px 32px rgba(0,0,0,0.12)',
                     }}
                   >
                     <div
@@ -348,13 +374,13 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
                         height: 0,
                         borderLeft: '8px solid transparent',
                         borderRight: '8px solid transparent',
-                        borderTop: '8px solid #1e293b',
+                        borderTop: theme === 'dark' ? '8px solid #1e293b' : '8px solid #ffffff',
                       }}
                     />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {emailAddresses.map((emailAddress) => (
                         <div key={emailAddress} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                          <span style={{ fontSize: '11px', color: '#f1f5f9', whiteSpace: 'nowrap' }}>{emailAddress}</span>
+                          <span style={{ fontSize: '11px', color: theme === 'dark' ? '#f1f5f9' : '#1f2937', whiteSpace: 'nowrap' }}>{emailAddress}</span>
                           <button
                             type="button"
                             onClick={() => copyEmail(emailAddress)}
@@ -364,10 +390,10 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '4px',
-                              backgroundColor: copiedEmail === emailAddress ? '#15803d' : '#334155',
-                              color: '#f1f5f9',
+                              backgroundColor: copiedEmail === emailAddress ? '#15803d' : theme === 'dark' ? '#334155' : '#f3f4f6',
+                              color: copiedEmail === emailAddress || theme === 'dark' ? '#f1f5f9' : '#1f2937',
                               borderRadius: '8px',
-                              border: '1px solid rgba(255,255,255,0.18)',
+                              border: theme === 'dark' ? '1px solid rgba(255,255,255,0.18)' : '1px solid #e5e7eb',
                               padding: '4px 10px',
                               fontSize: '11px',
                               fontWeight: 500,
@@ -397,7 +423,7 @@ export default function MobileHeader({ theme, showPortfolio, onTogglePortfolio, 
               }`}>
                 Email
               </span>
-            </motion.div>
+            </div>
           </Suspense>
 
           <Suspense fallback={<div className="w-8 h-8 bg-gray-200 rounded-full animate-pulse" />}>

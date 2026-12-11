@@ -2,6 +2,7 @@
 
 import { Suspense, lazy } from "react";
 import { motion } from "framer-motion";
+import { PROFESSIONAL_CV_URL } from "../../lib/cvLinks";
 
 // Lazy load heavy components
 const AnimatedCTA = lazy(() => import('./AnimatedCTA'));
@@ -62,7 +63,7 @@ export default function CTASection({ theme, onTogglePortfolio, onToggleFailures,
         <AnimatedCTA 
           type="cv" 
           label="CV" 
-          href="https://drive.google.com/file/d/1c845mjNezP856-Tu57qJjesFghtJHi5a/view?usp=sharing"
+          href={PROFESSIONAL_CV_URL}
           theme={theme}
           hasAnimated={hasAnimated}
         />
