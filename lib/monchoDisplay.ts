@@ -32,13 +32,13 @@ const sizing: Overlay = {
   category: 'Market Intelligence',
   projectType: 'Market Sizing',
   description:
-    'Market sizing with data provenance. Farm sales are not household spend. The method follows the evidence: reported sales, volume times a sourced price, value added, spend, or import value. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.',
+    'A market size is only useful if you know what was counted. Farm sales are not what households spend. Each published size names the method, the source, and the boundary. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.',
   situation:
-    '“How big is the market?” is not one number. Potato in Bangladesh can mean the farm, the factory, the shop, or the border. Mixing those, or mixing methods, is how a size becomes unusable.',
+    'Ask how big potato is in Bangladesh and people mean different things: the farm, the factory, the shop, or imports at the border. Mixing those into one headline makes the number unusable.',
   task:
-    '- Name what is being counted before any math.\n- Pick the method the evidence can support. We consolidated the usual menu: reported sales, volume times a sourced price, value added, household spend, import value, capacity, and a few others. Do not mix them into one headline.\n- If a sourced price is missing, there is no size yet. An analyst publishes.',
+    '- Name what is being counted before any math.\n- Pick a method the evidence can support. Keep farm sales, household spend, and import value separate.\n- If a sourced price is missing, there is no size yet. A person publishes. A draft is not live.',
   result:
-    '- 7 beta countries: Bangladesh, Australia, Malaysia, Singapore, UAE, Qatar, Saudi Arabia.\n- 98+ sectors and 18k+ products.\n- 86k+ size cards, each with method, source, and what is counted (December 2026).',
+    '- 7 beta countries: Bangladesh, Australia, Malaysia, Singapore, UAE, Qatar, Saudi Arabia.\n- 98+ sectors and 18k+ products.\n- 86k+ size cards, each with method, source, and what is counted (December 2026). A card is a published reading, not a full market study.',
   tags: [
     'market sizing',
     'data provenance',
@@ -51,13 +51,13 @@ const sizing: Overlay = {
     {
       type: 'Method',
       contribution:
-        'One method per size, from a consolidated menu. Farm sales, household spend, and import value stay separate.',
+        'One method per size. Farm sales, household spend, and import value stay separate.',
       value_chain_position: 'upstream',
     },
     {
       type: 'Pipeline',
       contribution:
-        'AI prepares the research. An analyst publishes. A draft is not a live size.',
+        'Software prepares the research. A person publishes. A draft is not a live size.',
       value_chain_position: 'upstream',
     },
     {
@@ -90,7 +90,7 @@ const sizing: Overlay = {
       label: 'Size cards',
       value: '86k+',
       category: 'Coverage',
-      description: 'Each card has a method, a source, and what is counted. Public open data, not private client files.',
+      description: 'Each card has a method, a source, and what is counted. This is not 86k independent market studies. Public open data, not private client files.',
     },
   ],
   projectUrl: 'https://www.moncho.ai/sectors',
@@ -111,13 +111,13 @@ const chain: Overlay = {
   category: 'Market Intelligence',
   projectType: 'Value Chain Analysis',
   description:
-    'Value chain maps broken into economic activity nodes. Each node holds input and output products, skills, firms, and the size captured at that step. Product codes can be HS, GPC/GS1, or another classification.',
+    'A value chain is a sequence of jobs, not a list of company logos. Each step says what goes in, what comes out, who does the work, and, when we have it, what that step is worth. Products can carry trade codes, retail codes, or both.',
   situation:
-    'A pile of company names is a logo wall. Growers, processors, and retailers do different jobs. A chain has to say what happens at each step, not only who has a logo.',
+    'Company names on a slide do not tell you what happens. A grower, a processor, and a retailer do different jobs. The map has to say that, and leave gaps empty when the evidence stops.',
   task:
-    '- Break the chain into economic activity nodes, by transformation.\n- On each node: input products, output products, skills and capabilities, organizations, and the size or value captured there.\n- Product classifications are pluggable: HS, GPC/GS1, and others. Bangladesh: 5,800+ exporters with HS product codes.\n- Leave gaps visible. Do not fill a hole with a weak entry.',
+    '- Split the chain into jobs: grow, process, sell.\n- On each job: inputs, outputs, skills, firms, and the value at that step if a published size exists.\n- Products can carry more than one code (trade codes, retail codes). Bangladesh: 5,800+ exporters with HS trade codes.\n- Leave gaps visible. Do not fill a hole with a weak entry.',
   result:
-    '- 204+ value chains, walked node by node.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry HS, GPC/GS1, or another code.',
+    '- 204+ value chains, walked job by job.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry a trade code, a retail code, or another classification.',
   tags: [
     'value chain',
     'economic activities',
@@ -130,19 +130,19 @@ const chain: Overlay = {
     {
       type: 'Method',
       contribution:
-        'Break the chain into economic activity nodes, not a logo wall.',
+        'Break the chain into jobs, not a logo wall.',
       value_chain_position: 'upstream',
     },
     {
       type: 'Node contents',
       contribution:
-        'On each node: input products, output products, skills and capabilities, organizations, and the size captured there.',
+        'On each job: inputs, outputs, skills, firms, and the size captured there when we have it.',
       value_chain_position: 'upstream',
     },
     {
       type: 'Classifications',
       contribution:
-        'Not HS-only. HS, GPC/GS1, and other product classifications can sit on the same product.',
+        'Not trade-codes only. HS, GPC/GS1, and other product codes can sit on the same product.',
       value_chain_position: 'downstream',
     },
   ],
@@ -160,7 +160,7 @@ const chain: Overlay = {
       description: 'On the public graph, December 2026.',
     },
     {
-      label: 'BD exporters with HS',
+      label: 'Bangladesh exporters with trade codes',
       value: '5,800+',
       category: 'Bangladesh',
       description: 'Bangladesh exporters with HS product codes (May 2026).',
@@ -190,14 +190,14 @@ const graph: Overlay = {
   category: 'Market Intelligence',
   projectType: 'Knowledge Graph',
   description:
-    'A shared market model for the relationships among countries, sectors, firms, products, prices, trade, value chains, and skills. Sizing, chain maps, and Sherpa all read it.',
+    'One shared map of countries, sectors, firms, products, prices, trade, chains, and skills. Market sizing, chain maps, and Sherpa all read it.',
   situation:
-    'Chat and PDFs forget. The next person starts the market over. Growth Lab work talks about capabilities, product classifications, and know-how. We map the first two. Know-how is not a node on this graph yet.',
+    'A chat answer disappears. A PDF is a document, not a map you can query again. The next person starts the market over. We map classifications and named skills. Know-how is not on this map yet.',
   imageUrl: '/images/projects/moncho-ontology.jpg',
   task:
-    '- Define the types and the links: countries, sectors, firms, products, prices, trade, value chains, skills and capabilities.\n- Join products to classifications (HS, GPC/GS1, and others).\n- Put skills and capabilities on chain nodes. Know-how, as Hausmann uses it, is not modeled yet.\n- Keep new records off the live map until an analyst publishes.',
+    '- Define the kinds of things and how they link: countries, sectors, firms, products, prices, trade, chains, skills.\n- Join products to public codes (trade codes, retail codes, and others).\n- Put named skills on chain jobs. Know-how, as Hausmann uses it, is not modeled yet.\n- Nothing goes live until a person publishes it.',
   result:
-    '- 451k+ market facts across 7 countries.\n- 758+ landscapes.\n- Empty prices stay empty (December 2026). Skills and capabilities sit on the map. Know-how does not, yet.',
+    '- 451k+ sourced facts across 7 countries.\n- 758+ named markets inside sectors.\n- Empty prices stay empty (December 2026). Named skills sit on the map. Know-how does not, yet.',
   tags: [
     'knowledge graph',
     'market model',
@@ -210,19 +210,19 @@ const graph: Overlay = {
     {
       type: 'Ontology',
       contribution:
-        'One shared market model: countries, sectors, firms, products, prices, trade, value chains, and skills.',
+        'One shared map: countries, sectors, firms, products, prices, trade, chains, and skills.',
       value_chain_position: 'upstream',
     },
     {
       type: 'Growth Lab terms',
       contribution:
-        'Skills and capabilities sit on chain nodes. Products join HS, GPC/GS1, and other classifications. Know-how is named, not modeled yet.',
+        'Named skills sit on chain jobs. Products join trade codes, retail codes, and others. Know-how is named, not modeled yet.',
       value_chain_position: 'upstream',
     },
     {
       type: 'Product surfaces',
       contribution:
-        'Public maps, the analyst terminal, and Sherpa share the same graph.',
+        'Public maps, the analyst workbench, and Sherpa share the same graph.',
       value_chain_position: 'downstream',
     },
   ],
@@ -237,7 +237,7 @@ const graph: Overlay = {
       label: 'Landscapes',
       value: '758+',
       category: 'Coverage',
-      description: 'Market homes inside sectors, December 2026.',
+      description: 'Named markets inside sectors, December 2026.',
     },
     {
       label: 'Model',
@@ -247,9 +247,9 @@ const graph: Overlay = {
     },
     {
       label: 'Publish gate',
-      value: 'HITL',
+      value: 'Human review',
       category: 'Governance',
-      description: 'AI prepares. Analysts publish. Drafts are not live data.',
+      description: 'Software prepares. A person publishes. Drafts are not live data.',
     },
   ],
   projectUrl: 'https://www.moncho.ai/about',

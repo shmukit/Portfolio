@@ -27,6 +27,7 @@ interface UrlCTAMultipleProps {
   demoUrls?: UrlItem[];
   
   theme: 'light' | 'dark';
+  hideHeading?: boolean;
 }
 
 export default function UrlCTAMultiple({ 
@@ -42,7 +43,8 @@ export default function UrlCTAMultiple({
   projectUrls,
   reportUrls,
   demoUrls,
-  theme 
+  theme,
+  hideHeading = false,
 }: UrlCTAMultipleProps) {
   
   // Process URLs - prioritize arrays over single URLs
@@ -109,11 +111,13 @@ export default function UrlCTAMultiple({
 
   return (
     <div className="space-y-4">
-      <h3 className={`text-sm font-semibold ${
-        theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-      }`}>
-        Links & Resources
-      </h3>
+      {!hideHeading && (
+        <h3 className={`text-sm font-semibold ${
+          theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
+        }`}>
+          Links & Resources
+        </h3>
+      )}
       
       {Object.entries(groupedLinks).map(([category, links]) => (
         <div key={category} className="space-y-2">

@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 import { Project } from '../../types/project';
+import { projectSectionLabels } from '../../lib/monchoResearch';
 import UrlCTAMultiple from './UrlCTAMultiple';
 import CollaboratorsSection from './CollaboratorsSection';
 import { renderParagraphOrBullets } from '../../lib/utils/renderParagraphOrBullets';
@@ -15,6 +16,7 @@ const ProjectContent = memo(({
   theme: string;
 }) => {
   const visibleTags = (project.tags || []).filter((tag) => !/^\+\d+$/.test(tag.trim()));
+  const labels = projectSectionLabels(project.id);
 
   return (
     <div className="flex gap-8 h-full">
@@ -40,7 +42,7 @@ const ProjectContent = memo(({
           <div>
                 <h3 className={`text-sm font-semibold mb-2 ${
                   theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-              }`}>Situation</h3>
+              }`}>{labels.situation}</h3>
                 <p className={`text-sm leading-relaxed ${
                   theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
               }`}>
@@ -54,7 +56,7 @@ const ProjectContent = memo(({
           <div>
                 <h3 className={`text-sm font-semibold mb-2 ${
                   theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-              }`}>Task</h3>
+              }`}>{labels.task}</h3>
                 {renderParagraphOrBullets(project.task, theme)}
             </div>
         )}
@@ -64,7 +66,7 @@ const ProjectContent = memo(({
           <div>
                 <h3 className={`text-sm font-semibold mb-2 ${
                   theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-              }`}>Result</h3>
+              }`}>{labels.result}</h3>
                 {renderParagraphOrBullets(project.result, theme)}
             </div>
         )}
@@ -74,7 +76,7 @@ const ProjectContent = memo(({
               <div>
                 <h3 className={`text-sm font-semibold mb-3 ${
                   theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-              }`}>My Contribution</h3>
+              }`}>{labels.contribution}</h3>
                 <ul className={`space-y-2 ${
                   theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
                 }`}>

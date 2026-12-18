@@ -1,6 +1,7 @@
 'use client';
 
 import { Project } from '../../../types/project';
+import { projectSectionLabels } from '../../../lib/monchoResearch';
 import UrlCTAMultiple from '../UrlCTAMultiple';
 import ProjectMetaBadges from './ProjectMetaBadges';
 import ProjectMedia from './ProjectMedia';
@@ -49,22 +50,25 @@ export default function MobileProjectModalBody({
   theme: string;
 }) {
   const visibleTags = (project.tags || []).filter((tag) => !/^\+\d+$/.test(tag.trim()));
+  const labels = projectSectionLabels(project.id);
 
   return (
     <div className="p-4 pt-2">
       <div className="mb-6">
         <ProjectMetaBadges project={project} theme={theme} compact={true} />
 
-        <h2 className={`text-2xl font-bold mb-3 leading-tight ${
-          theme === 'dark' ? 'text-white' : 'text-gray-900'
-        }`}>
-          {project.title}
-        </h2>
-        <p className="text-sm text-accent font-medium mb-2">
-          {project.role} • {project.company}
-        </p>
-        <div className="mb-4">
-          <ProjectPermalink project={project} theme={theme} />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className={`text-2xl font-bold mb-3 leading-tight ${
+              theme === 'dark' ? 'text-white' : 'text-gray-900'
+            }`}>
+              {project.title}
+            </h2>
+            <p className="text-sm text-accent font-medium">
+              {project.role} • {project.company}
+            </p>
+          </div>
+          <ProjectPermalink project={project} />
         </div>
       </div>
 
@@ -116,7 +120,7 @@ export default function MobileProjectModalBody({
           <div>
             <h3 className={`text-sm font-semibold mb-2 ${
               theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-            }`}>Situation</h3>
+            }`}>{labels.situation}</h3>
             <p className={`text-sm leading-relaxed ${
               theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
             }`}>
@@ -129,7 +133,7 @@ export default function MobileProjectModalBody({
           <div>
             <h3 className={`text-sm font-semibold mb-2 ${
               theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-            }`}>Task</h3>
+            }`}>{labels.task}</h3>
             {renderParagraphOrBullets(project.task, theme)}
           </div>
         )}
@@ -138,7 +142,7 @@ export default function MobileProjectModalBody({
           <div>
             <h3 className={`text-sm font-semibold mb-2 ${
               theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-            }`}>Result</h3>
+            }`}>{labels.result}</h3>
             {renderParagraphOrBullets(project.result, theme)}
           </div>
         )}
@@ -147,7 +151,7 @@ export default function MobileProjectModalBody({
           <div>
             <h3 className={`text-sm font-semibold mb-3 ${
               theme === 'dark' ? 'text-gray-200' : 'text-gray-800'
-            }`}>My Contribution</h3>
+            }`}>{labels.contribution}</h3>
             <ul className={`space-y-2 ${
               theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
             }`}>

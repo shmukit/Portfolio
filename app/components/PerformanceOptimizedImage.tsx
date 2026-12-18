@@ -26,15 +26,9 @@ export default function PerformanceOptimizedImage({
   quality = 60
 }: PerformanceOptimizedImageProps) {
   const [imageError, setImageError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handleImageLoad = useCallback(() => {
-    setIsLoading(false);
-  }, []);
 
   const handleImageError = useCallback(() => {
     setImageError(true);
-    setIsLoading(false);
   }, []);
 
   // Don't render if image URL is invalid
@@ -53,11 +47,6 @@ export default function PerformanceOptimizedImage({
 
   return (
     <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden border border-gray-300 shadow-sm">
-      {isLoading && (
-        <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
-          <div className="text-gray-500 text-sm">Loading...</div>
-        </div>
-      )}
       <Image
         src={src}
         alt={alt}
@@ -69,7 +58,6 @@ export default function PerformanceOptimizedImage({
         blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
         sizes={sizes}
         quality={quality}
-        onLoad={handleImageLoad}
         onError={handleImageError}
       />
     </div>

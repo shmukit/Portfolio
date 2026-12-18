@@ -1,0 +1,136 @@
+import {
+  MONCHO_CHAIN_ID,
+  MONCHO_GRAPH_ID,
+  MONCHO_SHERPA_ID,
+  MONCHO_SIZING_ID,
+} from './monchoDisplay';
+
+export const MONCHO_RESEARCH_PAGE_IDS = [
+  MONCHO_GRAPH_ID,
+  MONCHO_SIZING_ID,
+  MONCHO_CHAIN_ID,
+] as const;
+
+export function isMonchoResearchPage(id: string): boolean {
+  return (MONCHO_RESEARCH_PAGE_IDS as readonly string[]).includes(id);
+}
+
+export function projectSectionLabels(id: string) {
+  if (isMonchoResearchPage(id)) {
+    return {
+      situation: 'The problem',
+      task: 'What I did',
+      result: "What's live",
+      contribution: 'What I contributed',
+    };
+  }
+
+  return {
+    situation: 'Situation',
+    task: 'Task',
+    result: 'Result',
+    contribution: 'My Contribution',
+  };
+}
+
+export const RESEARCH_PROGRAMME =
+  'These three projects are one programme, not three product features. They share a market map: countries, firms, products, trade, and chains, each tied to a source. The work is to reconstruct how industries are structured, publish sizes you can check, and see which skills sit on each step, without pretending know-how is already modeled.';
+
+export const PAGE_LEADS: Record<string, string> = {
+  [MONCHO_GRAPH_ID]:
+    'This is the shared map the other two projects sit on. It stores what kinds of things exist, the actual countries and products, and the sourced facts about them, as three separate layers.',
+  [MONCHO_SIZING_ID]:
+    'A market size is only useful if you know what was counted. This project publishes sizes with a method, a source, and a boundary, and refuses a number when the evidence is not there.',
+  [MONCHO_CHAIN_ID]:
+    'A value chain is a sequence of jobs, not a list of company logos. Each step says what goes in, what comes out, who does the work, and, when we have it, what that step is worth.',
+};
+
+export const SISTER_PROJECTS = [
+  {
+    id: MONCHO_GRAPH_ID,
+    title: 'Market knowledge graph',
+    href: '/project/market-knowledge-graph',
+    role: 'Shared map',
+  },
+  {
+    id: MONCHO_SIZING_ID,
+    title: 'Market sizing with data provenance',
+    href: '/project/market-sizing-with-data-provenance',
+    role: 'How big',
+  },
+  {
+    id: MONCHO_CHAIN_ID,
+    title: 'Value chain analysis',
+    href: '/project/value-chain-analysis',
+    role: 'How it is made',
+  },
+  {
+    id: MONCHO_SHERPA_ID,
+    title: 'Sherpa retrieval pipeline',
+    href: '/project/sherpa-retrieval-pipeline',
+    role: 'Ask',
+  },
+] as const;
+
+export const RESEARCH_CHALLENGES = [
+  {
+    question:
+      'How can heterogeneous product classifications be reconciled without confusing lexical similarity with economic equivalence?',
+    plain: 'Two product names that look alike are not the same good.',
+  },
+  {
+    question:
+      'How can AI agents reconstruct production relationships when firm-level data is incomplete?',
+    plain: 'A missing factory in the files is not a license to invent one.',
+  },
+  {
+    question:
+      'How can uncertain or missing value-chain nodes be represented without introducing false precision?',
+    plain: 'An empty step should stay empty, not become a rounded guess.',
+  },
+  {
+    question:
+      'How can evidence provenance and human verification improve the reproducibility of AI-generated economic measurements?',
+    plain: 'The next person should be able to open the same source and get the same reading.',
+  },
+  {
+    question:
+      'How can production capabilities and skills be linked to industrial diversification pathways?',
+    plain: 'Named skills on a node are not yet a model of what a country can learn to make next.',
+  },
+] as const;
+
+export const IMPLEMENTATION_LINKS = [
+  {
+    href: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-1',
+    label: 'Organization mapping workflow',
+  },
+  {
+    href: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-2-market-sizing-engine-v2',
+    label: 'Sizing pipeline',
+  },
+  {
+    href: 'https://www.moncho.ai/blog/monchos-agentic-workflow-part-3-sherpa-pipeline',
+    label: 'Sherpa retrieval',
+  },
+  {
+    href: 'https://www.moncho.ai/about',
+    label: 'How the model works',
+  },
+  {
+    href: 'https://github.com/Moncho-ai/Moncho-Analysts',
+    label: 'Analyst workstation (GitHub)',
+  },
+  {
+    href: 'https://www.npmjs.com/package/@moncho-ai/analyst-discovery-mcp',
+    label: 'Analyst discovery MCP',
+  },
+  {
+    href: 'https://www.moncho.ai/sherpa',
+    label: 'Ask Sherpa',
+  },
+  {
+    href: 'https://www.moncho.ai/sectors',
+    label: 'Published sector library',
+  },
+] as const;

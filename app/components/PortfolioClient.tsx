@@ -319,19 +319,21 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
                 </motion.svg>
               </motion.button>
 
-              <div className="mb-6 lg:mb-8">
+              <div className="mb-6 lg:mb-8 pr-12">
                 <ProjectMetaBadges project={hoveredProject} theme={theme} compact={false} />
 
-                <h2 className={`text-2xl lg:text-4xl font-bold mb-3 leading-tight ${
-                  theme === 'dark' ? 'text-white' : 'text-gray-900'
-                }`}>
-                  {hoveredProject.title}
-                </h2>
-                <p className="text-base lg:text-lg text-accent font-medium mb-2">
-                  {hoveredProject.role} • {hoveredProject.company}
-                </p>
-                <div className="mb-6">
-                  <ProjectPermalink project={hoveredProject} theme={theme} />
+                <div className="flex items-start justify-between gap-6">
+                  <div className="min-w-0">
+                    <h2 className={`text-2xl lg:text-4xl font-bold mb-3 leading-tight ${
+                      theme === 'dark' ? 'text-white' : 'text-gray-900'
+                    }`}>
+                      {hoveredProject.title}
+                    </h2>
+                    <p className="text-base lg:text-lg text-accent font-medium">
+                      {hoveredProject.role} • {hoveredProject.company}
+                    </p>
+                  </div>
+                  <ProjectPermalink project={hoveredProject} />
                 </div>
               </div>
 
@@ -454,7 +456,7 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
             </div>
 
             <motion.div
-              className={`relative rounded-3xl shadow-2xl max-h-[85vh] w-full max-w-[95vw] sm:max-w-lg overflow-y-auto border ${
+              className={`relative z-[25] rounded-3xl shadow-2xl max-h-[85vh] w-full max-w-[95vw] sm:max-w-lg overflow-y-auto border ${
                 theme === 'dark'
                   ? 'bg-gray-800 border-gray-700'
                   : 'bg-white border-gray-200'
