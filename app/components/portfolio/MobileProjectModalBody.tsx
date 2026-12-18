@@ -4,6 +4,7 @@ import { Project } from '../../../types/project';
 import UrlCTAMultiple from '../UrlCTAMultiple';
 import ProjectMetaBadges from './ProjectMetaBadges';
 import ProjectMedia from './ProjectMedia';
+import ProjectPermalink from './ProjectPermalink';
 
 const renderParagraphOrBullets = (text: string, theme: string) => {
   const normalizedText = text
@@ -59,9 +60,12 @@ export default function MobileProjectModalBody({
         }`}>
           {project.title}
         </h2>
-        <p className="text-sm text-accent font-medium mb-4">
+        <p className="text-sm text-accent font-medium mb-2">
           {project.role} • {project.company}
         </p>
+        <div className="mb-4">
+          <ProjectPermalink project={project} theme={theme} />
+        </div>
       </div>
 
       <ProjectMedia project={project} isMobile={true} />

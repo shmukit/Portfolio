@@ -14,6 +14,7 @@ import ProjectContent from './ProjectContent';
 import ProjectPill from './portfolio/ProjectPill';
 import ProjectMetaBadges from './portfolio/ProjectMetaBadges';
 import ProjectMedia from './portfolio/ProjectMedia';
+import ProjectPermalink from './portfolio/ProjectPermalink';
 import MobileProjectModalBody from './portfolio/MobileProjectModalBody';
 import WorkTypeFilter, { type WorkFilter } from './portfolio/WorkTypeFilter';
 
@@ -326,9 +327,12 @@ export default function PortfolioClient({ projects, theme, showPortfolio }: Port
                 }`}>
                   {hoveredProject.title}
                 </h2>
-                <p className="text-base lg:text-lg text-accent font-medium mb-6">
+                <p className="text-base lg:text-lg text-accent font-medium mb-2">
                   {hoveredProject.role} • {hoveredProject.company}
                 </p>
+                <div className="mb-6">
+                  <ProjectPermalink project={hoveredProject} theme={theme} />
+                </div>
               </div>
 
               <ProjectMedia project={hoveredProject} isMobile={false} />
