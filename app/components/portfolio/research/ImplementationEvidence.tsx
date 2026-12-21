@@ -30,8 +30,9 @@ export default function ImplementationEvidence({
         the published map through an API, or through MCP, a standard way for software to query it.
       </p>
       <p>
-        Public maps, the analyst terminal, and Sherpa all read the same published graph. How many
-        agents sit in the pipeline is an implementation detail, not a research result.
+        Public maps, the analyst workbench, and Sherpa all read the same published graph. The number
+        of software agents in the pipeline is an engineering choice. It does not show whether the
+        method is right.
       </p>
       <ul className="flex flex-wrap gap-2">
         {IMPLEMENTATION_LINKS.map((link) => (

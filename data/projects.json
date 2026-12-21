@@ -280,7 +280,7 @@
     "year": 2026,
     "company": "Moncho",
     "role": "Founder",
-    "description": "Value chain maps broken into economic activity nodes. Each node holds input and output products, skills, firms, and the size captured at that step. Product codes can be HS, GPC/GS1, or another classification.",
+    "description": "A value chain follows a product through the jobs that make and sell it. Each step records what goes in, what comes out, who does the work, and, when we have it, that step’s contribution to the market size of the sector. Products can carry trade codes, retail codes, or both.",
     "lessons": null,
     "image_url": null,
     "order_index": 2,
@@ -291,23 +291,23 @@
     "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
     "project_type": "Value Chain Analysis",
-    "situation": "A pile of company names is a logo wall. Growers, processors, and retailers do different jobs. A chain has to say what happens at each step, not only who has a logo.",
-    "task": "- Break the chain into economic activity nodes, by transformation.\n- On each node: input products, output products, skills and capabilities, organizations, and the size or value captured there.\n- Product classifications are pluggable: HS, GPC/GS1, and others. Bangladesh: 5,800+ exporters with HS product codes.\n- Leave gaps visible. Do not fill a hole with a weak entry.",
-    "result": "- 204+ value chains, walked node by node.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry HS, GPC/GS1, or another code.",
+    "situation": "Listing the well-known companies in a sector does not tell you what each of them actually does. A grower, a processor, and a retailer do different jobs. The map has to say that, and leave gaps empty when the evidence stops.",
+    "task": "- Split the chain into jobs: grow, process, sell.\n- On each job: inputs, outputs, skills, firms, and that step’s contribution to the sector’s market size if a published size exists.\n- Products can carry more than one code (trade codes, retail codes). Bangladesh: 5,800+ exporters with HS trade codes.\n- Leave gaps visible. Do not invent a missing processor to complete the picture.",
+    "result": "- 204+ published chain maps, step by step.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry a trade code, a retail code, or another classification.",
     "contributions": [
       {
         "type": "Method",
-        "contribution": "Break the chain into economic activity nodes, not a logo wall.",
+        "contribution": "Break the chain into jobs such as grow, process, and sell.",
         "value_chain_position": "upstream"
       },
       {
-        "type": "Node contents",
-        "contribution": "On each node: input products, output products, skills and capabilities, organizations, and the size captured there.",
+        "type": "What each job records",
+        "contribution": "On each job: inputs, outputs, skills, firms, and that step’s contribution to the sector’s market size when we have it.",
         "value_chain_position": "upstream"
       },
       {
         "type": "Classifications",
-        "contribution": "Not HS-only. HS, GPC/GS1, and other product classifications can sit on the same product.",
+        "contribution": "HS, GPC/GS1, and other product codes can sit on the same product.",
         "value_chain_position": "downstream"
       }
     ],
@@ -414,7 +414,7 @@
     "year": 2026,
     "company": "Moncho",
     "role": "Founder",
-    "description": "Market sizing with data provenance. Farm sales are not household spend. The method follows the evidence: reported sales, volume times a sourced price, value added, spend, or import value. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.",
+    "description": "A market size is only useful if you know what was counted. Farm sales and household spend are different money flows. Each published size names the method, the source, and which money flow it measures. As of December 2026: 7 countries, 98+ sectors, 18k+ products, 86k+ size cards.",
     "lessons": null,
     "image_url": null,
     "order_index": 1,
@@ -436,7 +436,7 @@
       },
       {
         "type": "Pipeline",
-        "contribution": "AI prepares the research. An analyst publishes. A draft is not a live size.",
+        "contribution": "Software prepares the research. A person publishes. A draft stays unpublished until that review.",
         "value_chain_position": "upstream"
       },
       {
@@ -468,7 +468,7 @@
         "label": "Size cards",
         "value": "86k+",
         "category": "Coverage",
-        "description": "Each card has a method, a source, and what is counted. Public open data, not private client files."
+        "description": "Each card has a method, a source, and what is counted. The count is not 86k independent market studies. Public open data from published sources."
       }
     ],
     "tags": [
@@ -535,7 +535,7 @@
         "label": "Size cards",
         "value": "86k+",
         "category": "Coverage",
-        "description": "Each card has a method, a source, and what is counted. Public open data, not private client files."
+        "description": "Each card has a method, a source, and what is counted. The count is not 86k independent market studies. Public open data from published sources."
       }
     ],
     "videoPoster": null,
@@ -1280,7 +1280,7 @@
     "year": 2026,
     "company": "Moncho",
     "role": "Founder",
-    "description": "A shared market model for the relationships among countries, sectors, firms, products, prices, trade, value chains, and skills. Sizing, chain maps, and Sherpa all read it.",
+    "description": "One shared map of countries, sectors, firms, products, prices, trade, chains, and skills. Market sizing, chain maps, and Sherpa all read it.",
     "lessons": null,
     "image_url": "/images/projects/moncho-ontology.jpg",
     "order_index": 3,
@@ -1291,8 +1291,8 @@
     "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
     "project_type": "Knowledge Graph",
-    "situation": "Chat and PDFs forget. The next person starts the market over. Growth Lab work talks about capabilities, product classifications, and know-how. We map the first two. Know-how is not a node on this graph yet.",
-    "task": "- Define the types and the links: countries, sectors, firms, products, prices, trade, value chains, skills and capabilities.\n- Join products to classifications (HS, GPC/GS1, and others).\n- Put skills and capabilities on chain nodes. Know-how, as Hausmann uses it, is not modeled yet.\n- Keep new records off the live map until an analyst publishes.",
+    "situation": "A chat answer is gone the next day. A PDF keeps the document, and the next person still cannot query it as a shared market map. We map product codes and named skills. Know-how is not on this map yet.",
+    "task": "- Define the kinds of things and how they link: countries, sectors, firms, products, prices, trade, chains, skills.\n- Join products to public codes (trade codes, retail codes, and others).\n- Put named skills on chain jobs. Know-how, as Hausmann uses it, is not modeled yet.\n- Nothing goes live until a person publishes it.",
     "result": "- 451k+ market facts across 7 countries.\n- 758+ landscapes.\n- Empty prices stay empty (December 2026). Skills and capabilities sit on the map. Know-how does not, yet.",
     "contributions": [
       {
@@ -1301,13 +1301,13 @@
         "value_chain_position": "upstream"
       },
       {
-        "type": "Growth Lab terms",
-        "contribution": "Skills and capabilities sit on chain nodes. Products join HS, GPC/GS1, and other classifications. Know-how is named, not modeled yet.",
+        "type": "Skills and codes",
+        "contribution": "Named skills sit on chain jobs. Products join trade codes, retail codes, and others. Know-how is named and is not modeled yet.",
         "value_chain_position": "upstream"
       },
       {
         "type": "Product surfaces",
-        "contribution": "Public maps, the analyst terminal, and Sherpa share the same graph.",
+        "contribution": "Public maps, the analyst workbench, and Sherpa share the same graph.",
         "value_chain_position": "downstream"
       }
     ],
@@ -1319,7 +1319,7 @@
         "description": "Sourced observations on the public graph, December 2026."
       },
       {
-        "label": "Landscapes",
+        "label": "Named markets",
         "value": "758+",
         "category": "Coverage",
         "description": "Market homes inside sectors, December 2026."
@@ -1328,11 +1328,11 @@
         "label": "Model",
         "value": "One graph",
         "category": "Architecture",
-        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not a node yet."
+        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not stored as its own record yet."
       },
       {
         "label": "Publish gate",
-        "value": "HITL",
+        "value": "Human review",
         "category": "Governance",
         "description": "AI prepares. Analysts publish. Drafts are not live data."
       }
@@ -1386,7 +1386,7 @@
         "description": "Sourced observations on the public graph, December 2026."
       },
       {
-        "label": "Landscapes",
+        "label": "Named markets",
         "value": "758+",
         "category": "Coverage",
         "description": "Market homes inside sectors, December 2026."
@@ -1395,11 +1395,11 @@
         "label": "Model",
         "value": "One graph",
         "category": "Architecture",
-        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not a node yet."
+        "description": "Countries, sectors, firms, products, prices, trade, value chains, and skills. Know-how is not stored as its own record yet."
       },
       {
         "label": "Publish gate",
-        "value": "HITL",
+        "value": "Human review",
         "category": "Governance",
         "description": "AI prepares. Analysts publish. Drafts are not live data."
       }
@@ -1425,9 +1425,9 @@
     "updated_at": "2026-12-11T00:00:00.000Z",
     "phase": "Scale",
     "project_type": "AI Research Assistant",
-    "situation": "Ordinary chat rebuilds a market from the open web each time. The number drifts. Fees appear from nowhere.",
+    "situation": "Ordinary chat looks the market up on the open web every time. The number often changes. Fees appear with no source.",
     "task": "- Understand the question, pull reviewed evidence, then write.\n- Prefer a published size when one matches.\n- Show sources. Say when the evidence is not enough.",
-    "result": "- Live at moncho.ai/sherpa.\n- Uses the same graph as sizing and value chains.\n- Drafts stay labeled. Missing evidence is said aloud.",
+    "result": "- Live at moncho.ai/sherpa.\n- Uses the same graph as sizing and value chains.\n- Drafts stay labeled. If the evidence is not enough, the answer says so.",
     "contributions": [
       {
         "type": "Retrieval",
@@ -1453,7 +1453,7 @@
         "description": "Reads reviewed facts. Does not guess from the open web."
       },
       {
-        "label": "Published cards",
+        "label": "Published sizes",
         "value": "Preferred",
         "category": "Provenance",
         "description": "Uses a matching published size and shows the source."
@@ -1462,7 +1462,7 @@
         "label": "Unsupported dollars",
         "value": "Refused",
         "category": "Guardrail",
-        "description": "No invented fee. Missing evidence is said aloud."
+        "description": "No invented fee. If the evidence is not enough, the answer says so."
       },
       {
         "label": "Interface",
@@ -1520,7 +1520,7 @@
         "description": "Reads reviewed facts. Does not guess from the open web."
       },
       {
-        "label": "Published cards",
+        "label": "Published sizes",
         "value": "Preferred",
         "category": "Provenance",
         "description": "Uses a matching published size and shows the source."
@@ -1529,7 +1529,7 @@
         "label": "Unsupported dollars",
         "value": "Refused",
         "category": "Guardrail",
-        "description": "No invented fee. Missing evidence is said aloud."
+        "description": "No invented fee. If the evidence is not enough, the answer says so."
       },
       {
         "label": "Interface",

@@ -25,7 +25,7 @@ const NODES: Node[] = [
   },
   {
     activity: "Sell",
-    input: "packed SKU",
+    input: "packed product",
     output: "retail",
     capabilities: ["wholesale", "distribution"],
     value: "household spend",
@@ -37,7 +37,7 @@ const tagClass = "text-[10px] leading-tight px-1.5 py-0.5 rounded border whitesp
 function NodeCard({ node }: { node: Node }) {
   return (
     <div className="flex-1 min-w-[9.5rem] rounded-lg border border-gray-200 bg-white p-3">
-      <p className="text-[10px] uppercase tracking-wide text-gray-400 mb-1">Activity</p>
+      <p className="text-[10px] uppercase tracking-wide text-gray-400 mb-1">Job</p>
       <p className="text-sm font-medium text-gray-900 mb-2">{node.activity}</p>
       <div className="flex flex-col gap-1">
         <div className="flex flex-nowrap gap-1 overflow-x-auto">
@@ -50,7 +50,7 @@ function NodeCard({ node }: { node: Node }) {
         </div>
         <div>
           <span className={`${tagClass} bg-violet-50 text-violet-800 border-violet-200`}>
-            capabilities: {node.capabilities.join(", ")}
+            skills: {node.capabilities.join(", ")}
           </span>
         </div>
         <div>
@@ -68,7 +68,7 @@ export default function ValueChainNodeVisual() {
     <figure className="mb-6">
       <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
         <p className="text-xs text-gray-500 mb-3">
-          Example: potato chain. Each node is an economic activity, not a logo.
+          Example: potato chain. Each box is one job: grow, process, or sell.
         </p>
         <div className="flex flex-col sm:flex-row items-stretch gap-2">
           {NODES.map((node, index) => (
@@ -86,11 +86,12 @@ export default function ValueChainNodeVisual() {
           ))}
         </div>
         <p className="mt-3 text-[11px] text-gray-500">
-          Product codes on the products: HS, GPC/GS1, or another classification.
+          Products can carry a customs code (HS), a retail catalog code (GPC/GS1), or another code.
         </p>
       </div>
       <figcaption className="mt-2 text-xs text-gray-500">
-        Input, output, capabilities, and value live on the node.
+        Each job records what goes in, what comes out, the skills needed, and the money flow at that
+        step.
       </figcaption>
     </figure>
   );

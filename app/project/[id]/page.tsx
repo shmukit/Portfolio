@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getProjects } from '../../../lib/getProjects';
 import { generateSlug } from '../../../lib/projectSlug';
-import { isMonchoResearchPage } from '../../../lib/monchoResearch';
+import { isMonchoResearchPage, PAGE_LEADS } from '../../../lib/monchoResearch';
 import ProjectContent from '../../components/ProjectContent';
 import ProjectMedia from '../../components/portfolio/ProjectMedia';
 import MonchoResearchEssay from '../../components/portfolio/research/MonchoResearchEssay';
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 
   const description = isMonchoResearchPage(project.id)
-    ? `${project.title}: experimental computational infrastructure for industrial structure, market measurement, and production capabilities.`
+    ? PAGE_LEADS[project.id] || project.description
     : project.description || `Case study: ${project.title} at ${project.company}`;
 
   return {

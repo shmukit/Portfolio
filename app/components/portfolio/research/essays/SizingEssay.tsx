@@ -15,9 +15,9 @@ export default function SizingEssay({ project }: { project: Project }) {
           from which source?
         </p>
         <p>
-          “How big is the market?” is not yet a measurable question. Potato in Bangladesh can mean sales
-          at the farm, sales at the factory, what households spend in shops, or import value at the
-          border. Each reading can be true. They still answer different questions. A number that cannot
+          “How big is the market?” still leaves open what is being measured. Potato in Bangladesh can
+          mean sales at the farm, sales at the factory, what households spend in shops, or import
+          value at the border. Each reading can be true. They still answer different questions. A number that cannot
           say which of those it is cannot be reused, and it cannot be checked.
         </p>
       </Section>
@@ -25,30 +25,30 @@ export default function SizingEssay({ project }: { project: Project }) {
       <Section title="What usual tools miss">
         <p>
           Chat and research agents will return a confident dollar from the open web. Ask again tomorrow
-          and the story often moves. Commercial reports often print one headline without saying what
-          boundary it used. Scrapers watch listings and traffic. They do not see farm output.
+          and the story often moves. Commercial reports often print one headline without saying whether
+          it meant farm sales, factory sales, shop spend, or imports. Scrapers watch listings and
+          traffic. They do not see farm output.
         </p>
         <p>
-          Mixing farm sales with household spend, or filling a missing price with an invented fee, is
-          not a small error. It changes what the number is. Official statistics, trade files, and
-          operator prices exist. They are not interchangeable, and they are not a size until someone
-          names the quantity, the method, and the source.
+          Mixing farm sales with household spend, or filling a missing price with an invented fee,
+          changes what the number measures. Official statistics, trade files, and operator prices
+          exist. They measure different things, and none of them is a size until someone names the
+          money flow, the method, and the source.
         </p>
       </Section>
 
       <Section title="What I built">
         <p>
-          I name the economic quantity before any math. Farm-gate sales (the crop leaving the farm),
-          factory sales, retail spend, value added (what remains after paying for inputs bought from
-          others), imports, and installed capacity stay separate. The method is chosen from what the
-          evidence can support, not from a preferred headline.
+          I name which money flow I am counting before any math. Farm-gate sales (the crop leaving the
+          farm), factory sales, retail spend, value added (what remains after paying for inputs bought
+          from others), imports, and installed capacity stay separate. I choose the method from the
+          evidence that is available.
         </p>
         <p>
           Every published size carries a method, a source, and what is counted. If a sourced price is
-          missing, there is no size yet. A Moncho analyst publishes. A draft is not a live size. That
-          work sits on the knowledge graph: a size has to live on a country, a product or segment, and
-          a year. Sherpa is then asked to prefer a matching published card instead of improvising a new
-          dollar.
+          missing, there is no size yet. A Moncho analyst publishes. A draft stays unpublished until
+          that review. The size sits on the knowledge graph, on a country, a product or segment, and
+          a year. Sherpa should use a matching published size when one exists.
         </p>
       </Section>
 
@@ -70,13 +70,14 @@ export default function SizingEssay({ project }: { project: Project }) {
           Evidence comes from official statistics, customs, surveys and yearbooks, and, where local
           tables are thin, labeled global databases. Each source is cleaned so the fact can be found
           again: unit, year, place, meaning, and the page or dataset it was printed on. Sizing and
-          Sherpa share that store. A sourced observation is not yet a market size.
+          Sherpa share that store. A sourced tonne or price still needs a named method before it
+          becomes a market size.
         </p>
         <p>
           The method follows the evidence. If a yearbook already printed industry sales, we cite that.
           If we have tonnes and a sourced farm price, we multiply and label the result as calculated.
           If we only have customs, import value stays import value. We do not average farm, factory,
-          and shop into one figure. Different boundaries produce different sizes. They should not be
+          and shop into one figure. Different money flows produce different sizes. They should not be
           added unless there is a defensible accounting reason.
         </p>
       </Section>
@@ -87,23 +88,24 @@ export default function SizingEssay({ project }: { project: Project }) {
 
       <ImplementationEvidence project={project}>
         <p>
-          Four specialized agents do the repeatable labor described in the public sizing pipeline:
-          harvest sources, clean and tag facts, propose product-to-segment links, and draft a labeled
-          estimate. A person still publishes.
+          Software does the repeatable work described in the public sizing pipeline: find sources,
+          clean and tag facts, propose product-to-segment links, and draft a labeled estimate. A
+          person still publishes.
         </p>
         <p>
-          86k+ size cards means 86k+ published readings with a method, a source, and a measurement
-          boundary as of December 2026. It does not mean 86k independently validated market studies.
+          86k+ size cards means 86k+ published readings with a method, a source, and which money flow
+          was counted, as of December 2026. Each card is one published reading of a size. The count
+          is not 86k separate market studies.
         </p>
         <StatusTable
           rows={[
             {
               implemented:
-                'Name the quantity first. A method menu. Source on every published size. Hold when a price is missing. A person publishes.',
+                'Name the money flow first. A method menu. Source on every published size. No size when a price is missing. A person publishes.',
               experimental:
                 'Software harvesting sources, tagging facts, proposing product links, and drafting arithmetic against saved evidence.',
               open:
-                'One accounting identity that would justify adding stages. A numeric uncertainty band beyond draft versus published.',
+                'A single accounting rule that would justify adding farm, factory, and shop into one total. A numeric uncertainty band beyond draft versus published.',
             },
           ]}
         />

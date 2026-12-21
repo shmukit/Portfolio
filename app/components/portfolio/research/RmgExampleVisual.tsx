@@ -25,8 +25,8 @@ const COLUMNS = [
       'Customs lines for apparel trade codes',
       'Public lists of garment exporters',
       'Listed prices where a factory publishes them',
-      'Empty stays empty: no invented fee',
-      'A draft link is not live until a person publishes',
+      'A missing fee stays empty',
+      'A draft link goes live only after a person publishes',
     ],
   },
 ];
@@ -51,8 +51,8 @@ export default function RmgExampleVisual() {
         ))}
       </div>
       <figcaption className="mt-3 text-sm text-gray-500">
-        A sketch of types already on the map. Not a complete factory recipe, and not a claim that the
-        graph has inferred cause.
+        A sketch of what the map can already hold. It is not a complete factory recipe, and the graph
+        has not inferred cause.
       </figcaption>
     </figure>
   );

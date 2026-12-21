@@ -34,15 +34,15 @@ export function projectSectionLabels(id: string) {
 }
 
 export const RESEARCH_PROGRAMME =
-  'These three projects are one programme, not three product features. They share a market map: countries, firms, products, trade, and chains, each tied to a source. The work is to reconstruct how industries are structured, publish sizes you can check, and see which skills sit on each step, without pretending know-how is already modeled.';
+  'These three projects belong together. They share one market map: countries, firms, products, trade, and chains, each tied to a source. Together they reconstruct how industries are structured, publish sizes you can check, and show which skills sit on each step. They do not claim that know-how is already on the map.';
 
 export const PAGE_LEADS: Record<string, string> = {
   [MONCHO_GRAPH_ID]:
-    'This is the shared map the other two projects sit on. It stores what kinds of things exist, the actual countries and products, and the sourced facts about them, as three separate layers.',
+    'This is the shared map used by sizing and by value-chain work. It stores three things separately: the kinds of records allowed, the actual countries and products, and the sourced facts about them.',
   [MONCHO_SIZING_ID]:
-    'A market size is only useful if you know what was counted. This project publishes sizes with a method, a source, and a boundary, and refuses a number when the evidence is not there.',
+    'A market size is only useful if you know what was counted. This project publishes each size with a method, a source, and which money flow it measures, and refuses a number when the evidence is not there.',
   [MONCHO_CHAIN_ID]:
-    'A value chain is a sequence of jobs, not a list of company logos. Each step says what goes in, what comes out, who does the work, and, when we have it, what that step is worth.',
+    'A value chain follows a product through the jobs that make and sell it. Each step records what goes in, what comes out, who does the work, and, when we have it, that step’s contribution to the market size of the sector.',
 };
 
 export const SISTER_PROJECTS = [

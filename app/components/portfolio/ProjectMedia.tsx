@@ -54,21 +54,22 @@ export default function ProjectMedia({ project, isMobile }: { project: Project; 
           <figure className="w-full">
             <PerformanceOptimizedImage
               src={project.imageUrl}
-              alt="Moncho ontology: semantic grammar, structural graph, and evidence layer, using a Bangladesh RMG walkthrough"
+              alt="Moncho map: kinds of records, actual countries and products, and sourced facts, using Bangladesh garments as an example"
               width={1024}
               height={682}
               sizes="(max-width: 768px) 100vw, 1024px"
               quality={75}
             />
             <figcaption className="mt-2 text-xs text-center text-gray-500">
-              Ontology: types and predicates, instances, and sourced facts. Bangladesh RMG walkthrough.
+              Three layers of the same map: what kinds of things exist, the actual records, and the
+              sourced facts. Bangladesh garments as an example.
             </figcaption>
           </figure>
         ) : (
           <figure className="w-full max-w-5xl mx-auto">
             <PerformanceOptimizedImage
               src={project.imageUrl}
-              alt="Moncho ontology: semantic grammar, structural graph, and evidence layer, using a Bangladesh RMG walkthrough"
+              alt="Moncho map: kinds of records, actual countries and products, and sourced facts, using Bangladesh garments as an example"
               width={1024}
               height={682}
               sizes="(max-width: 1200px) 90vw, 1024px"
@@ -76,7 +77,8 @@ export default function ProjectMedia({ project, isMobile }: { project: Project; 
               priority={true}
             />
             <figcaption className="mt-2 text-xs text-center text-gray-500">
-              Ontology: types and predicates, instances, and sourced facts. Bangladesh RMG walkthrough.
+              Three layers of the same map: what kinds of things exist, the actual records, and the
+              sourced facts. Bangladesh garments as an example.
             </figcaption>
           </figure>
         )

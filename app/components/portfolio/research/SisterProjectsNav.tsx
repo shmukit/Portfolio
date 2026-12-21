@@ -5,7 +5,7 @@ export default function SisterProjectsNav({ currentId }: { currentId: string }) 
   return (
     <aside className="rounded-xl border border-gray-200 bg-gray-50 p-4">
       <p className="text-sm leading-6 text-gray-700">{RESEARCH_PROGRAMME}</p>
-      <p className="mt-3 text-[10px] uppercase tracking-wide text-gray-400">In this programme</p>
+      <p className="mt-3 text-[10px] uppercase tracking-wide text-gray-400">Related pages</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {SISTER_PROJECTS.map((item) => {
           const current = item.id === currentId;
