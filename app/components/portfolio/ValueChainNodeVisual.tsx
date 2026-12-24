@@ -37,7 +37,7 @@ const tagClass = "text-[10px] leading-tight px-1.5 py-0.5 rounded border whitesp
 function NodeCard({ node }: { node: Node }) {
   return (
     <div className="flex-1 min-w-[9.5rem] rounded-lg border border-gray-200 bg-white p-3">
-      <p className="text-[10px] uppercase tracking-wide text-gray-400 mb-1">Job</p>
+      <p className="text-[10px] uppercase tracking-wide text-gray-400 mb-1">Node</p>
       <p className="text-sm font-medium text-gray-900 mb-2">{node.activity}</p>
       <div className="flex flex-col gap-1">
         <div className="flex flex-nowrap gap-1 overflow-x-auto">
@@ -68,7 +68,7 @@ export default function ValueChainNodeVisual() {
     <figure className="mb-6">
       <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
         <p className="text-xs text-gray-500 mb-3">
-          Example: potato chain. Each box is one job: grow, process, or sell.
+          Example: potato chain. Each box is one node: grow, process, or sell.
         </p>
         <div className="flex flex-col sm:flex-row items-stretch gap-2">
           {NODES.map((node, index) => (
@@ -90,8 +90,8 @@ export default function ValueChainNodeVisual() {
         </p>
       </div>
       <figcaption className="mt-2 text-xs text-gray-500">
-        Each job records what goes in, what comes out, the skills needed, and the money flow at that
-        step.
+        Each node records what goes in, what comes out, the skills needed, and the money flow at that
+        node.
       </figcaption>
     </figure>
   );

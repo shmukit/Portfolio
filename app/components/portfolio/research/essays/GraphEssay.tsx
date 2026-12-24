@@ -51,7 +51,7 @@ export default function GraphEssay({ project }: { project: Project }) {
         <p>
           The model has three layers. First, what kinds of things exist and which links are allowed
           (contains, operates in, supplies, exports, and a few others). Second, the actual records:
-          countries, sectors, firms, products, prices, trade, jobs, chains, skills. Third,
+          countries, sectors, firms, products, prices, trade, nodes, chains, skills. Third,
           sourced observations, URLs, dates, and the human decision to publish. A sourced fact
           describes a country, a product, or another record on the map, and keeps the URL and date of
           the evidence.
@@ -62,7 +62,7 @@ export default function GraphEssay({ project }: { project: Project }) {
         <OntologyLayersVisual />
         <p>
           A product can carry more than one code: HS (customs), GPC/GS1 (retail catalogs), and others.
-          Skills we can name sit on chain jobs. Tacit know-how, as Hausmann uses it, is named here and
+          Skills we can name sit on chain nodes. Tacit know-how, as Hausmann uses it, is named here and
           is not modeled yet.
         </p>
         <ProjectMedia project={project} isMobile={false} />
@@ -73,7 +73,7 @@ export default function GraphEssay({ project }: { project: Project }) {
         <p>
           Bangladesh ready-made garments is a useful case because the public evidence is uneven in a
           familiar way. Trade lines exist. Exporter lists exist. Factory recipes do not. The graph can
-          hold the sector, the cut-make-trim job, apparel trade-code families, and factories that
+          hold the sector, the cut-make-trim node, apparel trade-code families, and factories that
           operate there. It should not invent a complete list of inputs, and it should not treat a
           proposed “supplies” link as an estimated input-output coefficient (how much of each input
           makes one unit of output).
@@ -92,7 +92,7 @@ export default function GraphEssay({ project }: { project: Project }) {
               implemented:
                 'A shared list of record types and how they may link. Public maps, the analyst workbench, Sherpa, an API, and MCP all read the published graph. A person publishes before a record goes live.',
               experimental:
-                'Software proposing organization and product links. Joining more than one product code system. Skills tagged on chain jobs.',
+                'Software proposing organization and product links. Joining more than one product code system. Skills tagged on chain nodes.',
               open:
                 'Know-how stored as its own record. Atlas-style product space or economic complexity index. Links that would claim causal production.',
             },

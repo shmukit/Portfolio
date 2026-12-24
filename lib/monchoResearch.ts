@@ -34,7 +34,7 @@ export function projectSectionLabels(id: string) {
 }
 
 export const RESEARCH_PROGRAMME =
-  'These three projects belong together. They share one market map: countries, firms, products, trade, and chains, each tied to a source. Together they reconstruct how industries are structured, publish sizes you can check, and show which skills sit on each step. They do not claim that know-how is already on the map.';
+  'These three projects belong together. They share one market map: countries, firms, products, trade, and chains, each tied to a source. Together they reconstruct how industries are structured, publish sizes you can check, and show which skills sit on each node. They do not claim that know-how is already on the map.';
 
 export const PAGE_LEADS: Record<string, string> = {
   [MONCHO_GRAPH_ID]:
@@ -42,7 +42,7 @@ export const PAGE_LEADS: Record<string, string> = {
   [MONCHO_SIZING_ID]:
     'A market size is only useful if you know what was counted. This project publishes each size with a method, a source, and which money flow it measures, and refuses a number when the evidence is not there.',
   [MONCHO_CHAIN_ID]:
-    'A value chain follows a product through the jobs that make and sell it. Each step records what goes in, what comes out, who does the work, and, when we have it, that step’s contribution to the market size of the sector.',
+    'A value chain follows a product through its nodes. A node is an economic transformative activity. Each node records what goes in, what comes out, who does the work, and, when we have it, that node’s contribution to the market size of the sector.',
 };
 
 export const SISTER_PROJECTS = [
@@ -86,7 +86,7 @@ export const RESEARCH_CHALLENGES = [
   {
     question:
       'How can uncertain or missing value-chain nodes be represented without introducing false precision?',
-    plain: 'An empty step should stay empty, not become a rounded guess.',
+    plain: 'An empty node should stay empty, not become a rounded guess.',
   },
   {
     question:

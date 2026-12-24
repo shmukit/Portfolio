@@ -4,7 +4,7 @@ const COLUMNS = [
     items: [
       'Bangladesh (country)',
       'Ready-made garments (sector)',
-      'Cut-make-trim (the sewing job)',
+      'Cut-make-trim (the sewing node)',
       'Knitted apparel (product family, with trade codes)',
       'Exporting factories (organizations)',
     ],
@@ -12,11 +12,11 @@ const COLUMNS = [
   {
     name: 'How they link',
     items: [
-      'The sector contains those jobs',
-      'The job turns fabric into apparel',
-      'A factory operates in that job',
+      'The sector contains those nodes',
+      'The node turns fabric into apparel',
+      'A factory operates in that node',
       'The product can carry a trade code and a retail code',
-      'The job lists sewing and merchandising as skills',
+      'The node lists sewing and merchandising as skills',
     ],
   },
   {

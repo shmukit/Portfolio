@@ -1,15 +1,15 @@
 const STEPS = [
   { label: 'Product', value: 'Potatoes from the farm' },
-  { label: 'The job', value: 'Wash, cut, freeze' },
+  { label: 'The node', value: 'Wash, cut, freeze' },
   { label: 'Output', value: 'Frozen fries' },
-  { label: 'Next job', value: 'Food service / retail' },
+  { label: 'Next node', value: 'Food service / retail' },
 ];
 
 export default function ChainTransformationVisual() {
   return (
     <figure className="rounded-xl border border-gray-200 bg-gray-50 p-4">
       <p className="mb-3 text-sm text-gray-600">
-        One potato processing step. This box shows the processing job.
+        One potato processing node. This box shows the processing activity.
       </p>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
         {STEPS.map((step, index) => (
@@ -27,8 +27,8 @@ export default function ChainTransformationVisual() {
         ))}
       </div>
       <figcaption className="mt-3 text-sm text-gray-500">
-        Product, then the job, then the output, then the next job. A proposed link does not describe
-        the factory recipe, and a missing step stays empty.
+        Product, then the node, then the output, then the next node. A proposed link does not describe
+        the factory recipe, and a missing node stays empty.
       </figcaption>
     </figure>
   );

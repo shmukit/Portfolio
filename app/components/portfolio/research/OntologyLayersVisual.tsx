@@ -13,8 +13,8 @@ const LAYERS = [
     items: [
       'Countries, sectors, firms, products',
       'Codes, prices, trade',
-      'Jobs in the chain, and the chains themselves',
-      'Named skills on those jobs',
+      'Nodes in the chain, and the chains themselves',
+      'Named skills on those nodes',
     ],
   },
   {
@@ -47,7 +47,7 @@ export default function OntologyLayersVisual() {
         ))}
       </div>
       <figcaption className="mt-3 text-sm text-gray-500">
-        Skills we can name sit on chain jobs. Know-how, the harder economic-complexity idea, is not
+        Skills we can name sit on chain nodes. Know-how, the harder economic-complexity idea, is not
         stored as its own record yet.
       </figcaption>
     </figure>

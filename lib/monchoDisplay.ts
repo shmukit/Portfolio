@@ -111,13 +111,13 @@ const chain: Overlay = {
   category: 'Market Intelligence',
   projectType: 'Value Chain Analysis',
   description:
-    'A value chain follows a product through the jobs that make and sell it. Each step records what goes in, what comes out, who does the work, and, when we have it, that step’s contribution to the market size of the sector. Products can carry trade codes, retail codes, or both.',
+    'A value chain follows a product through its nodes. A node is an economic transformative activity. Each node records what goes in, what comes out, who does the work, and, when we have it, that node’s contribution to the market size of the sector. Products can carry trade codes, retail codes, or both.',
   situation:
-    'Listing the well-known companies in a sector does not tell you what each of them actually does. A grower, a processor, and a retailer do different jobs. The map has to say that, and leave gaps empty when the evidence stops.',
+    'Listing the well-known companies in a sector does not tell you what each of them actually does. A grower, a processor, and a retailer occupy different nodes. The map has to say that, and leave gaps empty when the evidence stops.',
   task:
-    '- Split the chain into jobs: grow, process, sell.\n- On each job: inputs, outputs, skills, firms, and that step’s contribution to the sector’s market size if a published size exists.\n- Products can carry more than one code (trade codes, retail codes). Bangladesh: 5,800+ exporters with HS trade codes.\n- Leave gaps visible. Do not invent a missing processor to complete the picture.',
+    '- Split the chain into nodes: grow, process, sell.\n- On each node: inputs, outputs, skills, firms, and that node’s contribution to the sector’s market size if a published size exists.\n- Products can carry more than one code (trade codes, retail codes). Bangladesh: 5,800+ exporters with HS trade codes.\n- Leave gaps visible. Do not invent a missing processor to complete the picture.',
   result:
-    '- 204+ published chain maps, step by step.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry a trade code, a retail code, or another classification.',
+    '- 204+ published chain maps, node by node.\n- 9k+ organizations.\n- 8k+ listed product prices (December 2026). Products can carry a trade code, a retail code, or another classification.',
   tags: [
     'value chain',
     'economic activities',
@@ -130,13 +130,13 @@ const chain: Overlay = {
     {
       type: 'Method',
       contribution:
-        'Break the chain into jobs such as grow, process, and sell.',
+        'Break the chain into nodes such as grow, process, and sell.',
       value_chain_position: 'upstream',
     },
     {
-      type: 'What each job records',
+      type: 'What each node records',
       contribution:
-        'On each job: inputs, outputs, skills, firms, and that step’s contribution to the sector’s market size when we have it.',
+        'On each node: inputs, outputs, skills, firms, and that node’s contribution to the sector’s market size when we have it.',
       value_chain_position: 'upstream',
     },
     {
@@ -195,7 +195,7 @@ const graph: Overlay = {
     'A chat answer is gone the next day. A PDF keeps the document, and the next person still cannot query it as a shared market map. We map product codes and named skills. Know-how is not on this map yet.',
   imageUrl: '/images/projects/moncho-ontology.jpg',
   task:
-    '- Define the kinds of things and how they link: countries, sectors, firms, products, prices, trade, chains, skills.\n- Join products to public codes (trade codes, retail codes, and others).\n- Put named skills on chain jobs. Know-how, as Hausmann uses it, is not modeled yet.\n- Nothing goes live until a person publishes it.',
+    '- Define the kinds of things and how they link: countries, sectors, firms, products, prices, trade, chains, skills.\n- Join products to public codes (trade codes, retail codes, and others).\n- Put named skills on chain nodes. Know-how, as Hausmann uses it, is not modeled yet.\n- Nothing goes live until a person publishes it.',
   result:
     '- 451k+ sourced facts across 7 countries.\n- 758+ named markets inside sectors.\n- Empty prices stay empty (December 2026). Named skills sit on the map. Know-how does not, yet.',
   tags: [
@@ -216,7 +216,7 @@ const graph: Overlay = {
     {
       type: 'Skills and codes',
       contribution:
-        'Named skills sit on chain jobs. Products join trade codes, retail codes, and others. Know-how is named and is not modeled yet.',
+        'Named skills sit on chain nodes. Products join trade codes, retail codes, and others. Know-how is named and is not modeled yet.',
       value_chain_position: 'upstream',
     },
     {
